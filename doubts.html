@@ -363,7 +363,7 @@ body[data-page="ict"] { --accent: #0d9488; --accent-fg: #fff; } body[data-page="
 .sbar input::-webkit-search-cancel-button { display: none; }
 </style>
 <style id="ads-css">
-body[data-page="doubts"] { --accent: #e11d48; --accent-fg: #fff; }
+body[data-page="ads"] { --accent: #e11d48; --accent-fg: #fff; }
 .adtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
 .adnote { flex: 1 1 260px; margin: 0; color: var(--muted); line-height: 1.55; }
 .adlist { display: grid; gap: 16px; margin-top: 18px; }
@@ -445,22 +445,9 @@ html[data-med="si"] { background: color-mix(in srgb, #059669 7%, var(--bg)); }
 .medflash { position: fixed; inset: 0; z-index: 150; pointer-events: none; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--mc) 55%, transparent), transparent 65%); animation: medfl .8s ease-out forwards; }
 @keyframes medfl { from { opacity: 1; } to { opacity: 0; } }
 </style>
-<style id="db-css">
-body[data-page="doubts"] { --accent: #7c3aed; --accent-fg: #fff; }
-.dbox { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px; margin-bottom: 18px; }
-.dbox textarea { width: 100%; min-height: 96px; resize: vertical; font: inherit; font-size: 17px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
-.dbox textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
-.dchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.dact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.wabtn { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; text-decoration: none; color: #fff; background: #16a34a; border-radius: 999px; padding: 12px 20px; border: 0; cursor: pointer; font-size: 1rem; }
-.dcta { background: linear-gradient(120deg, color-mix(in srgb, #16a34a 16%, var(--panel)), var(--panel)); border: 1px solid color-mix(in srgb, #16a34a 45%, var(--line)); border-radius: 20px; padding: 18px; margin: 18px 0; }
-.dcta h3 { margin: 0 0 6px; font-family: var(--font-display); }
-.dcta p { margin: 0 0 12px; color: var(--muted); }
-.dh { font-family: var(--font-display); font-size: 1.25rem; margin: 22px 0 10px; }
-.dnote { color: var(--muted); font-size: .85rem; margin-top: 18px; }
-</style>
+<style id="doubts-css">body[data-page="doubts"] { --accent: #7c3aed; --accent-fg: #fff; } #dres h2 { margin: 26px 0 10px; font-family: var(--font-display); }</style>
 </head>
-<body class="sub" data-page="ads">
+<body class="sub" data-page="doubts">
 
 <div class="bg3d" aria-hidden="true"><div class="tilt"><div class="stage">
 <div class="layer" style="--z:-160px;--o:.35"><i class="ring"></i></div>
@@ -498,16 +485,23 @@ body[data-page="doubts"] { --accent: #7c3aed; --accent-fg: #fff; }
     <a class="back" href="index.html">← Home</a>
     <p class="eyebrow">DOUBTS</p>
     <h1>Ask a doubt</h1>
-    <p class="lede">Type your question. We show matching answers &amp; notes. Still stuck? Send it to the teacher on WhatsApp.</p>
+    <p class="lede">Type your question. We search our notes and answered doubts first. Not found? Send it to the teacher on WhatsApp.</p>
   </div>
   <section class="block"><div class="wrap">
-    <div class="dbox">
-      <textarea id="dq" placeholder="Type your doubt here… e.g. what is redox reaction" aria-label="Your doubt"></textarea>
-      <div class="dchips" id="dsub"></div>
-      <div class="dact"><button type="button" class="btn" id="dfind">🔍 Find answer</button><a class="wabtn" id="wa1" href="#" target="_blank" rel="noopener">📲 Ask teacher on WhatsApp</a></div>
+    <div class="ad" style="--cc:#7c3aed">
+      <div class="top"><span class="tag">Your doubt</span></div>
+      <label for="dsub" style="font-weight:700">Subject</label>
+      <select id="dsub" style="width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 12px"></select>
+      <label for="dq" style="font-weight:700">Your question</label>
+      <textarea id="dq" rows="4" placeholder="e.g. What is osmosis? / Redox past paper MCQs / ஆஸ்மோசிச் என்றால் என்ன?" style="width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 12px;resize:vertical"></textarea>
+      <div class="foot"><button type="button" class="btn" id="dfind">🔍 Find answer</button><a class="wa" id="dwa" href="#" target="_blank" rel="noopener">📲 Send to teacher on WhatsApp</a></div>
     </div>
     <div id="dres"></div>
-    <p class="dnote">Answers are posted by Depth of Science teachers. For exams, always confirm with your own teacher. Your doubt is sent only if you tap the WhatsApp button.</p>
+    <h2 style="margin:34px 0 4px">💬 Answered doubts</h2>
+    <div class="filters" id="dfil"></div>
+    <div class="adlist" id="dlist"></div>
+    <div class="adstate" id="dstate"></div>
+    <button type="button" class="btn ghost" id="dmore" hidden>Load more</button>
   </div></section>
   <div class="lightbox" id="lb" hidden><button type="button" id="lbx" aria-label="Close">✕</button><img id="lbimg" alt=""></div>
   <section class="block"><div class="wrap"><div class="final">
@@ -1800,82 +1794,70 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   })();
 })();
 </script>
-<script id="db-js">
+<script type="application/json" id="doubts-seed">[]</script>
+<script id="doubts-js">
 (function () {
-  var WA = "94788538904", SUBJ = [["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Combined Maths"], ["ict", "ICT"], ["other", "Other"]];
-  var SNAME = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Combined Maths", ict: "ICT", gen: "General" };
-  var STOP = {}; "the is are was were what which who whom how why when where explain define tell give about of and in on to for with from by between difference please sir miss can you could would not does did has have this that these those answer question doubt".split(" ").forEach(function (w) { STOP[w] = 1; });
-  var q = document.getElementById("dq"), box = document.getElementById("dres"), subj = "", doubts = [], timer, shown = 6, ridx = null;
+  var WA = "94788538904", PAGE_SIZE = 6;
+  var SUB = [["any", "Any subject"], ["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Combined Maths"], ["ict", "ICT"], ["other", "Other"]], SL = {};
+  SUB.forEach(function (x) { SL[x[0]] = x[1]; });
+  var sel = document.getElementById("dsub"), qEl = document.getElementById("dq"), res = document.getElementById("dres"), dl = document.getElementById("dlist"), st = document.getElementById("dstate"), more = document.getElementById("dmore"), fil = document.getElementById("dfil"), wa = document.getElementById("dwa");
+  SUB.forEach(function (x) { var o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
   function mk2(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  function tk(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff\u0d80-\u0dff]+/g, " ").trim().split(" ").filter(function (w) { return w.length > 1 && !STOP[w]; }); }
+  var SYN = [["paper", "papers", "ppr", "pprs", "past", "pastpaper", "exam"], ["mcq", "mcqs", "objective"], ["essay", "essays", "seq", "structured"], ["note", "notes", "tute", "tutes", "summary", "short"], ["book", "books", "resource", "reference"], ["answer", "answers", "marking", "scheme", "schemes"], ["practical", "practicals", "lab"], ["unit", "units", "chapter", "lesson"], ["revision", "review", "reviews", "recap"], ["model", "models", "final"]], M = {};
+  SYN.forEach(function (g, i) { g.forEach(function (w) { M[w] = i; }); });
+  var STOP = {}; "the is are was what how why when and for with this that from give tell about please can you explain me of in to a an on do does it its my i we".split(" ").forEach(function (w) { STOP[w] = 1; });
+  function tk(t) { return t.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff\u0d80-\u0dff]+/g, " ").trim().split(" ").filter(function (w) { return w.length >= 2 && !STOP[w]; }); }
   function ed(a, b) { var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j; for (i = 1; i <= a.length; i++) { var c = [i]; for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; }
-  function lim(w) { return w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0; }
-  function best(t, words) { var b = 0; for (var i = 0; i < words.length; i++) { var w = words[i]; if (w === t) return 3; if (t.length >= 3 && (w.indexOf(t) === 0 || (w.length >= 4 && t.indexOf(w) === 0))) b = Math.max(b, 2); else if (lim(t) && Math.abs(w.length - t.length) <= 2 && ed(t, w) <= lim(t)) b = Math.max(b, 1.5); } return b; }
-  function score(qts, words, need) { var tot = 0, m = 0; qts.forEach(function (t) { var h = best(t, words); if (h) { tot += h; m++; } }); return (m / qts.length >= need) ? tot * (m / qts.length) : 0; }
-  function passMed(m) { var s = (m || "").toLowerCase(); if (typeof MED === "undefined" || MED === "all" || !s) return true; return s.indexOf({ en: "english", ta: "tamil", si: "sinhala" }[MED]) >= 0 || s.indexOf(MED) >= 0; }
-  function waLink() {
-    var t = q.value.trim(), n = SUBJ.filter(function (x) { return x[0] === subj; })[0];
-    var med = (typeof MED !== "undefined" && MED !== "all") ? { en: "English", ta: "Tamil", si: "Sinhala" }[MED] : "";
-    var msg = "Hi, I have a doubt.\n" + (n ? "Subject: " + n[1] + "\n" : "") + (med ? "Medium: " + med + "\n" : "") + "Doubt: " + t + "\n(via Depth of Science website)";
-    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
-  }
-  function wa(label) { var a = mk2("a", "wabtn", label); a.href = waLink(); a.target = "_blank"; a.rel = "noopener"; return a; }
-  function doubtCard(d) {
-    var c = mk2("article", "ad"); c.style.setProperty("--cc", "#7c3aed"); var top = mk2("div", "top");
-    top.appendChild(mk2("span", "tag", SNAME[d.subj] || "Doubt")); if (d.date) top.appendChild(mk2("span", "when", d.date)); c.appendChild(top);
+  function tm(q, w) { if (q === w) return 3; if (M[q] !== undefined && M[q] === M[w]) return 2.5; if (q.length >= 3 && w.indexOf(q) === 0) return 2; if (w.length >= 4 && q.indexOf(w) === 0) return 1.8; if (q.length >= 5 && Math.abs(q.length - w.length) <= 1 && ed(q, w) <= 1) return 1.5; return 0; }
+  function score(qt, words) { var tot = 0, hit = 0; qt.forEach(function (q) { var b = 0; for (var i = 0; i < words.length; i++) { var v = tm(q, words[i]); if (v > b) b = v; if (b === 3) break; } if (b) { hit++; tot += b; } }); return hit >= Math.max(1, Math.ceil(qt.length / 2)) ? tot + hit : 0; }
+  var SN = { bio: "biology", chem: "chemistry", phy: "physics", maths: "combined maths", ict: "ict git", gen: "general" }, SLB = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Combined Maths", ict: "ICT", gen: "General" };
+  var doubts = [], ridx = null;
+  function buildIdx() { ridx = []; if (typeof RES === "undefined") return; RES.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) { ridx.push({ s: s, g: g, it: it, w: tk([it.n.en, g.t.en, SN[s.id] || ""].join(" ")) }); }); }); }); }
+  function img(box, f) { var im = mk2("img"); im.src = f; im.loading = "lazy"; im.addEventListener("click", function () { document.getElementById("lbimg").src = f; document.getElementById("lb").hidden = false; }); box.appendChild(im); }
+  function dcard(d) {
+    var c = mk2("article", "ad"); c.style.setProperty("--cc", "#7c3aed");
+    var top = mk2("div", "top"); top.appendChild(mk2("span", "tag", SL[d.subject] || d.subject || "Doubt")); if (d.date) top.appendChild(mk2("span", "when", d.date)); c.appendChild(top);
     c.appendChild(mk2("h3", "", "\u2753 " + d.q)); c.appendChild(mk2("p", "desc", d.a || ""));
-    var imgs = !d.img ? [] : (Array.isArray(d.img) ? d.img : [d.img]);
-    if (imgs.length) { var g = mk2("div", "imgs" + (imgs.length === 1 ? " one" : "")); imgs.forEach(function (f) { var im = mk2("img"); im.src = f; im.alt = d.q; im.loading = "lazy"; im.addEventListener("click", function () { document.getElementById("lbimg").src = f; document.getElementById("lb").hidden = false; }); g.appendChild(im); }); c.appendChild(g); }
-    if (/^https:\/\//.test(d.link || "")) { var f2 = mk2("div", "foot"), l = mk2("a", "lnk", "Open link \u2197"); l.href = d.link; l.target = "_blank"; l.rel = "noopener"; f2.appendChild(l); c.appendChild(f2); }
+    var ims = !d.img ? [] : (Array.isArray(d.img) ? d.img : [d.img]);
+    if (ims.length) { var box = mk2("div", "imgs" + (ims.length === 1 ? " one" : "")); ims.forEach(function (f) { img(box, f); }); c.appendChild(box); }
+    if (/^https:\/\//.test(d.link || "")) { var f2 = mk2("div", "foot"), l = mk2("a", "lnk", "More \u2197"); l.href = d.link; l.target = "_blank"; l.rel = "noopener"; f2.appendChild(l); c.appendChild(f2); }
     return c;
   }
-  function buildIdx() {
-    ridx = []; if (typeof RES === "undefined") return;
-    RES.forEach(function (s) { s.groups.forEach(function (g) { g.items.forEach(function (it) {
-      var ms = (it.m || "").split("\u00b7").map(function (x) { return { TA: "tamil", EN: "english", SI: "sinhala" }[x] || ""; }).join(" ");
-      ridx.push({ s: s.id, g: g.t.en, it: it, w: tk([it.n.en, g.t.en, SNAME[s.id] || "", ms].join(" ")) });
-    }); }); });
-  }
-  function recent(reset) {
-    if (reset) shown = 6; box.textContent = "";
-    var list = doubts.filter(function (d) { return (!subj || d.subj === subj) && passMed(d.med); });
-    if (!list.length) { box.appendChild(mk2("p", "adstate", "No answered doubts yet. Ask yours below, the teacher will answer on WhatsApp.")); box.appendChild(cta("Ask on WhatsApp")); return; }
-    box.appendChild(mk2("h2", "dh", "\u2705 Recently answered"));
-    list.slice(0, shown).forEach(function (d) { box.appendChild(doubtCard(d)); });
-    if (list.length > shown) { var m = mk2("button", "btn ghost", "Load more"); m.type = "button"; m.style.display = "block"; m.style.margin = "16px auto 0"; m.addEventListener("click", function () { shown += 6; recent(false); }); box.appendChild(m); }
-  }
-  function cta(label) { var c = mk2("div", "dcta"); c.appendChild(mk2("h3", "", "\U0001F469\u200D\U0001F3EB Still not clear?")); c.appendChild(mk2("p", "", "Send your doubt to the teacher on WhatsApp. Your subject and question are filled in for you.")); c.appendChild(wa("\U0001F4F2 " + label)); return c; }
-  function run() {
-    document.getElementById("wa1").href = waLink();
-    var t = q.value.trim(); if (!t) { recent(true); return; }
-    var qts = tk(t); box.textContent = ""; if (!qts.length) { box.appendChild(cta("Ask on WhatsApp")); return; }
-    var need = qts.length <= 2 ? 1 : 0.5, dm = [];
-    doubts.forEach(function (d, i) { if ((subj && d.subj !== subj) || !passMed(d.med)) return; var sc = Math.max(score(qts, tk(d.q), need) * 1.4, score(qts, tk(d.q + " " + d.a), need)); if (sc) dm.push([sc, i, d]); });
-    dm.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-    if (!ridx) buildIdx(); var rm = [];
-    ridx.forEach(function (e, i) { if (subj && subj !== "other" && e.s !== subj) return; if (!passMed(e.it.m ? e.it.m.split("\u00b7").map(function (x) { return { TA: "tamil", EN: "english", SI: "sinhala" }[x]; }).join(" ") : "")) return; var sc = score(qts, e.w, qts.length <= 2 ? 1 : 0.5); if (sc) rm.push([sc, i, e]); });
-    rm.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-    if (dm.length) { box.appendChild(mk2("h2", "dh", "\u2705 Answered doubts")); dm.slice(0, 5).forEach(function (x) { box.appendChild(doubtCard(x[2])); }); }
+  function waLink() { var q = qEl.value.trim(), sj = SL[sel.value] || ""; var t = "Hi, I have a doubt.\n" + (sel.value !== "any" ? "Subject: " + sj + "\n" : "") + "Doubt: " + (q || "(type your doubt here)") + "\n\n(Sent from Depth of Science website)"; wa.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+  function find() {
+    waLink(); res.textContent = ""; var q = qEl.value.trim(); if (q.length < 3) return;
+    var qt = tk(q), sj = sel.value; if (!qt.length) return;
+    var dm = doubts.map(function (d) { return [score(qt, tk(d.q + " " + (d.a || "") + " " + (SL[d.subject] || ""))), d]; }).filter(function (x) { return x[0] && (sj === "any" || x[1].subject === sj); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 3);
+    if (!ridx) buildIdx();
+    var rm = ridx.map(function (e) { return [score(qt, e.w), e]; }).filter(function (x) { return x[0] && (sj === "any" || sj === "other" || x[1].s.id === sj) && (typeof vis !== "function" || vis(x[1].it)); }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8);
+    if (dm.length) { res.appendChild(mk2("h2", "", "\u2705 Answered doubts")); var l1 = mk2("div", "adlist"); dm.forEach(function (x) { l1.appendChild(dcard(x[1])); }); res.appendChild(l1); }
     if (rm.length) {
-      box.appendChild(mk2("h2", "dh", "\U0001F4DA Matching notes & papers"));
-      var g = mk2("div", "group in"), h = mk2("div", "ghead"), it2 = mk2("div", "items"); g.setAttribute("data-cat", "paper");
-      h.appendChild(mk2("span", "gico", "\U0001F4DA")); h.appendChild(mk2("h4", "", rm.length + " match" + (rm.length === 1 ? "" : "es"))); g.appendChild(h);
-      rm.slice(0, 8).forEach(function (x) { var e = x[2], it = e.it, row = mk2("div", "item"); row.appendChild(mk2("span", "ico", it.k === "folder" ? "\U0001F4C1" : "\U0001F4C4"));
-        var tx = mk2("span", "txt"), nm = mk2("span", "nm", it.n.en); if (it.m) nm.appendChild(mk2("span", "badge", it.m)); tx.appendChild(nm); tx.appendChild(mk2("span", "note", (SNAME[e.s] || "") + " \u00b7 " + e.g)); row.appendChild(tx);
-        var op = mk2("a", "open", "Open \u2197"); op.href = it.u; op.target = "_blank"; op.rel = "noopener"; row.appendChild(op); it2.appendChild(row); });
-      g.appendChild(it2); box.appendChild(g);
+      res.appendChild(mk2("h2", "", "\uD83D\uDCDA Resources that may help")); var box = mk2("div", "group in"), items = mk2("div", "items"); box.setAttribute("data-cat", "paper");
+      rm.forEach(function (x) { var e = x[1], it = e.it, a = mk2("div", "item"); a.appendChild(mk2("span", "ico", it.k === "folder" ? "\uD83D\uDCC1" : "\uD83D\uDCC4"));
+        var t = mk2("span", "txt"), nm = mk2("span", "nm", it.n.en); if (it.m) nm.appendChild(mk2("span", "badge", it.m)); t.appendChild(nm); t.appendChild(mk2("span", "note", SLB[e.s.id] + " \u00b7 " + e.g.t.en)); a.appendChild(t);
+        var op = mk2("a", "open", "Open \u2197"); op.href = it.u; op.target = "_blank"; op.rel = "noopener"; a.appendChild(op); items.appendChild(a); });
+      box.appendChild(items); res.appendChild(box);
     }
-    if (!dm.length && !rm.length) box.appendChild(mk2("p", "adstate", "No match found for your doubt."));
-    box.appendChild(cta(dm.length || rm.length ? "Still need help? Ask teacher" : "Ask teacher on WhatsApp"));
+    if (!dm.length) { var c = mk2("div", "ad"); c.style.setProperty("--cc", "#16a34a"); c.appendChild(mk2("h3", "", dm.length || rm.length ? "Still not clear?" : "No answer found yet")); c.appendChild(mk2("p", "desc", "Send your doubt to the teacher on WhatsApp. Once answered, it may appear here for other students.")); var ff = mk2("div", "foot"), w2 = mk2("a", "wa", "\uD83D\uDCF2 Send to teacher on WhatsApp"); w2.href = wa.href; w2.target = "_blank"; w2.rel = "noopener"; ff.appendChild(w2); c.appendChild(ff); res.appendChild(c); }
   }
-  var sub = document.getElementById("dsub");
-  [["", "All"]].concat(SUBJ).forEach(function (x) { var b = mk2("button", "chip", x[1]); b.type = "button"; b.setAttribute("aria-pressed", x[0] === subj ? "true" : "false"); b.addEventListener("click", function () { subj = x[0]; Array.prototype.forEach.call(sub.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); run(); }); sub.appendChild(b); });
-  q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 250); });
-  document.getElementById("dfind").addEventListener("click", run);
-  ["all", "en", "ta", "si"].forEach(function (c) { document.getElementById("med-" + c).addEventListener("click", function () { setTimeout(run, 0); }); });
-  var lb = document.getElementById("lb"); lb.addEventListener("click", function () { lb.hidden = true; }); document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
-  fetch("doubts.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }).then(function (j) { doubts = (j || []).filter(function (d) { return d.q; }); run(); });
-  window.setTimeout(function () { ridx = null; }, 4000);
+  var subF = "any", shown = 0;
+  function renderList(reset) {
+    if (reset) { dl.textContent = ""; shown = 0; }
+    var items = doubts.filter(function (d) { return subF === "any" || d.subject === subF; }), next = items.slice(shown, shown + PAGE_SIZE);
+    next.forEach(function (d) { dl.appendChild(dcard(d)); }); shown += next.length; more.hidden = shown >= items.length;
+    st.textContent = items.length ? "" : "No answered doubts yet.";
+  }
+  function buildFil() {
+    fil.textContent = ""; var have = {}; doubts.forEach(function (d) { have[d.subject] = 1; }); var keys = Object.keys(have); if (keys.length < 2) return;
+    ["any"].concat(keys).forEach(function (k) { var b = mk2("button", "chip", k === "any" ? "All" : (SL[k] || k)); b.type = "button"; b.setAttribute("aria-pressed", k === subF ? "true" : "false"); b.addEventListener("click", function () { subF = k; buildFil(); renderList(true); }); fil.appendChild(b); });
+  }
+  var timer; qEl.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(find, 250); waLink(); }); sel.addEventListener("change", find);
+  document.getElementById("dfind").addEventListener("click", find); more.addEventListener("click", function () { renderList(false); });
+  ["all", "en", "ta", "si"].forEach(function (c) { var b = document.getElementById("med-" + c); if (b) b.addEventListener("click", function () { setTimeout(find, 0); }); });
+  var lb = document.getElementById("lb"); if (lb) lb.addEventListener("click", function () { lb.hidden = true; });
+  var seed = []; try { seed = JSON.parse(document.getElementById("doubts-seed").textContent); } catch (e) {}
+  function init(list) { doubts = list; buildFil(); renderList(true); }
+  waLink(); fetch("doubts.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(init).catch(function () { init(seed); });
 })();
 </script>
 </body>
