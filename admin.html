@@ -28,7 +28,7 @@ button.g{background:var(--line);color:var(--fg)}button.d{background:#e11d48}butt
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}.vbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}.vbox b{display:block;font-size:1.8rem;line-height:1.1}.vbox span{color:var(--mut);font-size:.82rem}
 .vbars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:10px 0 26px}.vbars div{flex:1;background:var(--ac);border-radius:5px 5px 0 0;min-height:3px;position:relative}.vbars small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--mut)}
 a{color:var(--ac)}
-</style></head><body><div class="w">
+.tabs{overflow-x:auto}.tabs button{flex:none}</style></head><body><div class="w">
 <h1>🛠️ Admin</h1>
 <p style="margin:6px 0"><button id="inst" class="hide">📲 Install as app</button></p>
 
@@ -41,7 +41,7 @@ a{color:var(--ac)}
 </div>
 
 <div id="app" class="hide">
-<div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="stat">📊 Stats</button></div>
+<div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="dbt">❓ Doubts</button><button type="button" data-t="dq">❓ Doubts</button><button type="button" data-t="stat">📊 Stats</button></div>
 
 <section class="tab" data-tab="ads">
   <div class="card"><h2>➕ New ad</h2>
@@ -76,6 +76,25 @@ a{color:var(--ac)}
   <div class="card"><h2>🧾 Added by admin</h2><div id="rlist">Loading…</div><div class="msg" id="rdmsg"></div></div>
 </section>
 
+<section class="tab" data-tab="dbt">
+  <div class="card"><h2>❓ Post an answered doubt</h2>
+    <div class="row"><div><label>Subject</label><select id="dsub"><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Combined Maths</option><option>ICT</option><option>Other</option></select></div>
+    <div><label>Medium</label><select id="dmed"><option value="">Any</option><option>Tamil</option><option>English</option><option>Sinhala</option></select></div></div>
+    <label>Question</label><textarea id="dq"></textarea><label>Answer</label><textarea id="da"></textarea>
+    <label>Photos (optional, up to 4)</label><input id="dph" type="file" accept="image/*" multiple><div class="pv" id="dpv"></div>
+    <p style="margin:14px 0 0"><button id="dpost">Post answer</button> <button class="g hide" id="dcancel" type="button">Cancel edit</button></p><div class="msg" id="dpmsg"></div></div>
+  <div class="card"><h2>🗂️ Answered doubts on the website</h2><div id="dlist">Loading…</div><div class="msg" id="dlmsg"></div></div>
+</section>
+<section class="tab" data-tab="dq">
+  <div class="card"><h2>❓ Add an answered doubt</h2>
+    <div style="color:var(--mut);font-size:.9rem">When you answer a student's doubt on WhatsApp, add it here. Next students asking the same thing will see your answer on the Ask page.</div>
+    <div class="row"><div><label>Subject</label><select id="dqs"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="oth">Other</option></select></div>
+    <div><label>Medium</label><select id="dqm"><option value="">Any</option><option>Tamil</option><option>English</option><option>Sinhala</option></select></div></div>
+    <label>Question</label><textarea id="dqq"></textarea><label>Answer</label><textarea id="dqa"></textarea>
+    <label>Link (optional, https://)</label><input id="dql"><label>Photos (optional, up to 3)</label><input id="dqp" type="file" accept="image/*" multiple><div class="pv" id="dqv"></div>
+    <p style="margin:14px 0 0"><button id="dqpost">Add doubt</button></p><div class="msg" id="dqmsg"></div></div>
+  <div class="card"><h2>🗂️ Answered doubts</h2><div id="dqlist">Loading…</div><div class="msg" id="dqdmsg"></div></div>
+</section>
 <section class="tab" data-tab="stat">
   <div class="card"><h2>📊 Visitors</h2><div id="vgrid" class="vgrid"></div><div id="vs" style="color:var(--mut)">Loading…</div><div id="vbars" class="vbars"></div><div id="vpages"></div>
     <p style="margin:12px 0 0"><button class="g" id="vref">Refresh</button></p></div>
@@ -271,7 +290,7 @@ a{color:var(--ac)}
     return (v[0] === null && v[1] === null) ? null : Math.max(v[0] || 0, v[1] || 0);
   }
   function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
-  var VP = [["Home", "home"], ["Biology", "biology"], ["Chemistry", "chemistry"], ["Physics", "physics"], ["Combined Maths", "maths"], ["ICT", "ict"], ["General", "general"], ["Ads", "ads"]];
+  var VP = [["Home", "home"], ["Biology", "biology"], ["Chemistry", "chemistry"], ["Physics", "physics"], ["Combined Maths", "maths"], ["ICT", "ict"], ["General", "general"], ["Ads", "ads"], ["Ask", "ask"]];
   async function showVisitors() {
     $("vs").textContent = "Loading…"; $("vbars").textContent = ""; $("vpages").textContent = ""; $("vgrid").textContent = "";
     var days = [], i, d; for (i = 13; i >= 0; i--) { d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
@@ -287,8 +306,67 @@ a{color:var(--ac)}
   }
   $("vref").addEventListener("click", showVisitors);
 
+
+  // ---------- doubts ----------
+  var dfiles = [], dedit = null;
+  function resetD() { dedit = null; ["dq", "da"].forEach(function (k) { $(k).value = ""; }); $("dph").value = ""; $("dpv").textContent = ""; dfiles = []; $("dpost").textContent = "Post answer"; $("dcancel").classList.add("hide"); }
+  async function showDoubts() {
+    try {
+      var d = await readJson("doubts.json", []), box = $("dlist"); box.textContent = ""; if (!d.data.length) box.textContent = "No answered doubts yet.";
+      d.data.forEach(function (x) { box.appendChild(mkRow(imgsOf(x.img)[0] || "", x.q.slice(0, 80), (x.subject || "") + " \u00b7 " + x.date, [{ t: "Edit", c: "g", f: function () { editD(x); } }, { t: "Delete", c: "d", f: function () { delD(x); } }])); });
+    } catch (e) { say("dlmsg", e.message, false); }
+  }
+  function editD(x) { dedit = x; $("dsub").value = x.subject || "Other"; $("dmed").value = x.med || ""; $("dq").value = x.q; $("da").value = x.a || ""; $("dpost").textContent = "Save changes"; $("dcancel").classList.remove("hide"); window.scrollTo(0, 0); }
+  $("dcancel").addEventListener("click", resetD);
+  async function delD(x) {
+    if (!confirm("Delete this doubt?\n\n" + x.q.slice(0, 80))) return; say("dlmsg", "Deleting\u2026", true);
+    try { var d = await readJson("doubts.json", []); await writeJson("doubts.json", d.data.filter(function (y) { return y.id !== x.id; }), d.sha, "Update doubts"); var im = imgsOf(x.img); for (var i = 0; i < im.length; i++) { try { if (/^dq-/.test(im[i])) await delFile(im[i]); } catch (e) {} } say("dlmsg", "Deleted. Website updates in about a minute.", true); showDoubts(); } catch (e) { say("dlmsg", e.message, false); }
+  }
+  $("dph").addEventListener("change", function () { dfiles = Array.prototype.slice.call(this.files, 0, 4); preview(dfiles, $("dpv")); });
+  $("dpost").addEventListener("click", async function () {
+    var qt = $("dq").value.trim(); if (!qt) return say("dpmsg", "Question is required.", false);
+    var btn = this; btn.disabled = true; say("dpmsg", "Saving\u2026 please wait", true);
+    try {
+      var stamp = Date.now(), names = await upImages(dfiles, "dq-", stamp), d = await readJson("doubts.json", []);
+      var item = { id: dedit ? dedit.id : "dq-" + stamp, date: dedit ? dedit.date : today(), subject: $("dsub").value, med: $("dmed").value, q: qt, a: $("da").value.trim() };
+      var old = dedit ? imgsOf(dedit.img) : []; if (names.length) { item.img = names.length === 1 ? names[0] : names; for (var i = 0; i < old.length; i++) { try { if (/^dq-/.test(old[i])) await delFile(old[i]); } catch (e) {} } } else if (old.length) item.img = dedit.img;
+      if (dedit) d.data = d.data.map(function (y) { return y.id === dedit.id ? item : y; }); else d.data.unshift(item);
+      await writeJson("doubts.json", d.data, d.sha, "Update doubts"); say("dpmsg", "\u2705 Saved! It will show on the Doubts page in about a minute.", true); resetD(); showDoubts();
+    } catch (e) { say("dpmsg", e.message, false); }
+    btn.disabled = false;
+  });
+
+  // ---------- doubts ----------
+  var DQS = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Maths", ict: "ICT", oth: "Other" }, dfiles = [];
+  $("dqp").addEventListener("change", function () { dfiles = Array.prototype.slice.call(this.files, 0, 3); preview(dfiles, $("dqv")); });
+  async function showDq() {
+    try {
+      var d = await readJson("doubts.json", []), box = $("dqlist"); box.textContent = ""; if (!d.data.length) box.textContent = "No doubts added yet.";
+      d.data.forEach(function (x) { box.appendChild(mkRow(imgsOf(x.img)[0] || "", x.q, (DQS[x.s] || "Any") + " \u00b7 " + (x.date || ""), [{ t: "Delete", c: "d", f: function () { delDq(x); } }])); });
+    } catch (e) { say("dqdmsg", e.message, false); }
+  }
+  async function delDq(x) {
+    if (!confirm("Delete this doubt?\n\n" + x.q)) return; say("dqdmsg", "Deleting\u2026", true);
+    try {
+      var d = await readJson("doubts.json", []); await writeJson("doubts.json", d.data.filter(function (y) { return y.id !== x.id; }), d.sha, "Remove doubt");
+      var im = imgsOf(x.img); for (var i = 0; i < im.length; i++) { try { if (/^dq-/.test(im[i])) await delFile(im[i]); } catch (e) {} }
+      say("dqdmsg", "Deleted. Website updates in about a minute.", true); showDq();
+    } catch (e) { say("dqdmsg", e.message, false); }
+  }
+  $("dqpost").addEventListener("click", async function () {
+    var q = $("dqq").value.trim(), ans = $("dqa").value.trim(); if (!q || !ans) return say("dqmsg", "Question and answer are both required.", false);
+    var btn = this; btn.disabled = true; say("dqmsg", "Saving\u2026 please wait", true);
+    try {
+      var stamp = Date.now(), names = await upImages(dfiles, "dq-", stamp), d = await readJson("doubts.json", []);
+      var x = { id: "dq-" + stamp, date: today(), s: $("dqs").value, m: $("dqm").value, q: q, a: ans }; if ($("dql").value.trim()) x.link = $("dql").value.trim(); if (names.length) x.img = names.length === 1 ? names[0] : names;
+      d.data.unshift(x); await writeJson("doubts.json", d.data, d.sha, "Add doubt");
+      say("dqmsg", "\u2705 Added! It will show on the Ask page in about a minute.", true);
+      ["dqq", "dqa", "dql"].forEach(function (k) { $(k).value = ""; }); $("dqp").value = ""; $("dqv").textContent = ""; dfiles = []; showDq();
+    } catch (e) { say("dqmsg", e.message, false); }
+    btn.disabled = false;
+  });
   // ---------- connect, install ----------
-  function show() { $("login").classList.add("hide"); $("app").classList.remove("hide"); showAds(); showUps(); showRes(); showBatches(); showVisitors(); }
+  function show() { $("login").classList.add("hide"); $("app").classList.remove("hide"); showAds(); showUps(); showDoubts(); showRes(); showBatches(); showVisitors(); showDq(); }
   $("save").addEventListener("click", async function () {
     cfg = { repo: $("repo").value.trim(), branch: $("branch").value.trim() || "main", token: $("token").value.trim() || (cfg && cfg.token) || "" };
     if (!cfg.token) return say("lmsg", "Paste your token first.", false);
