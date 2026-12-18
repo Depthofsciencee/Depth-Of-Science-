@@ -28,7 +28,7 @@ button.g{background:var(--line);color:var(--fg)}button.d{background:#e11d48}butt
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}.vbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}.vbox b{display:block;font-size:1.8rem;line-height:1.1}.vbox span{color:var(--mut);font-size:.82rem}
 .vbars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:10px 0 26px}.vbars div{flex:1;background:var(--ac);border-radius:5px 5px 0 0;min-height:3px;position:relative}.vbars small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--mut)}
 a{color:var(--ac)}
-.tabs{overflow-x:auto}.tabs button{flex:none}</style></head><body><div class="w">
+.tabs{overflow-x:auto}.tabs button{flex:none}.prow{border-top:1px solid var(--line);padding:12px 0}.prow input[type=text],.prow input:not([type]){margin-bottom:8px}.prow .r3{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mr{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}.mr.off{opacity:.45}.mr .t2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mr small{color:var(--mut)}.imp{border-top:1px solid var(--line);padding:12px 0}.imp .l{display:flex;gap:8px;align-items:center}.imp .l input[type=text]{flex:1}.imp .l input[type=checkbox]{width:22px;height:22px;flex:none}.imp .s{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.imp .s input{grid-column:1/-1}.imp.have{opacity:.55}.imp small{color:var(--mut)}.grp{margin:16px 0 4px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}</style></head><body><div class="w">
 <h1>🛠️ Admin</h1>
 <p style="margin:6px 0"><button id="inst" class="hide">📲 Install as app</button></p>
 
@@ -41,7 +41,7 @@ a{color:var(--ac)}
 </div>
 
 <div id="app" class="hide">
-<div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="dbt">❓ Doubts</button><button type="button" data-t="dq">❓ Doubts</button><button type="button" data-t="stat">📊 Stats</button></div>
+<div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="dbt">❓ Doubts</button><button type="button" data-t="dq">❓ Doubts</button><button type="button" data-t="site">✏️ Site</button><button type="button" data-t="mg">🧰 Manage</button><button type="button" data-t="stat">📊 Stats</button></div>
 
 <section class="tab" data-tab="ads">
   <div class="card"><h2>➕ New ad</h2>
@@ -66,6 +66,46 @@ a{color:var(--ac)}
 </section>
 
 <section class="tab" data-tab="res">
+  <div class="card"><h2>📥 Smart paste (from WhatsApp)</h2>
+    <div style="color:var(--mut);font-size:.9rem">Copy a post from your WhatsApp channel, paste it here, tap Analyze. Check the list, then Add. Works with several posts pasted together.</div>
+    <textarea id="spt" placeholder="Paste the WhatsApp post(s) here…"></textarea>
+    <p style="margin:12px 0 0"><button id="spa">Analyze</button> <button class="g" id="spc">Clear</button></p>
+    <div class="msg" id="spm"></div><div id="spl"></div>
+    <p style="margin:12px 0 0" class="hide" id="spbar"><button id="spadd">Add selected</button></p><div class="msg" id="spm2"></div>
+  </div>
+  
+  <div class="card">
+    <h2>📋 Paste WhatsApp posts</h2>
+    <div style="color:var(--mut);font-size:.9rem">Copy posts from your channel (many at once is fine) and paste here. The app finds the links, names, subject and medium. Check the list, then add.</div>
+    <textarea id="wpt" placeholder="Paste channel posts here"></textarea>
+    <p style="margin:12px 0 0"><button id="wpr">Read posts</button></p><div id="wpl"></div>
+    <p style="margin:12px 0 0"><button id="wpa" class="hide">Add selected</button></p><div class="msg" id="wpm"></div>
+  </div>
+  
+  <div class="card"><h2>📋 Paste a WhatsApp post</h2>
+    <div style="color:var(--mut);font-size:.9rem">Copy a post from your channel and paste it here. The app reads the links, names, subject and medium. Check them, then tap Add.</div>
+    <textarea id="wp" placeholder="Paste the whole WhatsApp post here…"></textarea>
+    <p style="margin:12px 0 0"><button id="wpread">Read post</button></p>
+    <div id="wpbox" class="hide"><label>Section title (for all)</label><input id="wpg"><div id="wpl"></div>
+    <p style="margin:14px 0 0"><button id="wpadd">Add selected</button></p></div><div class="msg" id="wpmsg"></div></div>
+  <div class="card"><h2>🛠️ Manage all resources</h2>
+    <div style="color:var(--mut);font-size:.9rem">See every resource on a subject page. Edit its name, medium or section, or hide it from the website.</div>
+    <div class="row"><div><label>Subject</label><select id="mgs"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="gen">General</option></select></div>
+    <div><label>Search</label><input id="mgq" placeholder="name or section"></div></div>
+    <p style="margin:12px 0 0"><button id="mgload">Load list</button> <button class="g" id="mghid">Hidden items</button></p>
+    <div id="mglist"></div><div class="msg" id="mgmsg"></div></div>
+  <div class="card"><h2>📋 Paste a WhatsApp post</h2>
+    <div style="color:var(--mut);font-size:.9rem">Copy a post from your channel and paste it here. Links, names, subject and medium are detected automatically. Check the list, then add.</div>
+    <textarea id="wp" placeholder="Paste the whole WhatsApp post here…"></textarea>
+    <p style="margin:12px 0 0"><button id="wread">Read post</button></p><div id="wprev"></div>
+    <p id="wact" class="hide" style="margin:14px 0 0"><button id="wadd">Add selected</button></p><div class="msg" id="wmsg"></div></div>
+  <div class="card"><h2>🛠️ Edit existing resources</h2>
+    <div style="color:var(--mut);font-size:.9rem">Rename, change medium, or hide any resource (even old ones). Changes show on the website in about a minute.</div>
+    <div class="row"><div><label>Subject</label><select id="ms"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="gen">General</option></select></div>
+    <div><label>Search</label><input id="mq" placeholder="type to filter"></div></div>
+    <p style="margin:12px 0 0"><button id="mload">Load list</button> <button id="msave" class="hide">Save changes</button></p>
+    <div id="mlist"></div><div class="msg" id="mmsg"></div></div>
+  
   <div class="card"><h2>📚 Add resources</h2>
     <div class="row"><div><label>Subject</label><select id="rs"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="gen">General</option></select></div>
     <div><label>Medium</label><select id="rm"><option value="EN">English</option><option value="TA">Tamil</option><option value="SI">Sinhala</option><option value="TA·EN">Tamil + English</option><option value="">Not stated</option></select></div></div>
@@ -94,6 +134,22 @@ a{color:var(--ac)}
     <label>Link (optional, https://)</label><input id="dql"><label>Photos (optional, up to 3)</label><input id="dqp" type="file" accept="image/*" multiple><div class="pv" id="dqv"></div>
     <p style="margin:14px 0 0"><button id="dqpost">Add doubt</button></p><div class="msg" id="dqmsg"></div></div>
   <div class="card"><h2>🗂️ Answered doubts</h2><div id="dqlist">Loading…</div><div class="msg" id="dqdmsg"></div></div>
+</section>
+<section class="tab" data-tab="site">
+  <div class="card"><h2>✏️ Edit site text</h2>
+    <div style="color:var(--mut);font-size:.9rem">Change headings and sentences shown on the website. Only edited lines are saved.</div>
+    <label>Search</label><input id="tq" placeholder="type to filter">
+    <p style="margin:12px 0 0"><button id="tload">Load texts</button> <button id="tsave" class="hide">Save changes</button></p>
+    <div id="tlist"></div><div class="msg" id="tmsg"></div></div>
+</section>
+<section class="tab" data-tab="mg">
+  <div class="card"><h2>🏠 Home page text</h2><div style="color:var(--mut);font-size:.9rem">Leave empty to keep the default text.</div>
+    <label>Small line on top</label><input id="tx_eyebrow"><label>Main title</label><input id="tx_h1"><label>Description</label><textarea id="tx_lede" style="min-height:90px"></textarea></div>
+  <div class="card"><h2>🧰 Edit any resource</h2>
+    <div class="row"><div><label>Subject</label><select id="mgs"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="gen">General</option></select></div><div><label>Search name</label><input id="mgf" placeholder="type to filter"></div></div>
+    <div id="mgl" style="margin-top:10px">Opens when you tap this tab…</div><div class="msg" id="mgm"></div></div>
+  <div class="card"><h2>🙈 Hidden resources</h2><div id="mgh">None</div></div>
+  <p><button id="mgsave">Save all changes</button> <span id="mgd" style="color:var(--mut)"></span></p><div class="msg" id="mgm2"></div>
 </section>
 <section class="tab" data-tab="stat">
   <div class="card"><h2>📊 Visitors</h2><div id="vgrid" class="vgrid"></div><div id="vs" style="color:var(--mut)">Loading…</div><div id="vbars" class="vbars"></div><div id="vpages"></div>
@@ -307,6 +363,93 @@ a{color:var(--ac)}
   $("vref").addEventListener("click", showVisitors);
 
 
+
+  // ---------- paste a WhatsApp post ----------
+  var SUBK = [["bio", /biolog/i], ["chem", /chem/i], ["phy", /physic/i], ["maths", /combined|maths?\b|pure|applied/i], ["ict", /\bict\b|\bgit\b/i]], parsed = [];
+  function subIn(t) { var r = []; SUBK.forEach(function (x) { if (x[1].test(t)) r.push(x[0]); }); return r; }
+  function medIn(t) { var m = []; if (/tamil|\btm\b|\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD/i.test(t)) m.push("TA"); if (/english|\bem\b/i.test(t)) m.push("EN"); if (/sinhala|\bsm\b/i.test(t)) m.push("SI"); return m.join("\u00b7"); }
+  function clean(t) { return t.replace(/https?:\/\/\S+/g, "").replace(/[\u{1F000}-\u{1FFFF}\u2190-\u2BFF\uFE0F\u200D]/gu, "").replace(/[*_`>~|]+/g, " ").replace(/^[\s\-\u2013\u2014:\u2022\u25CF\.\d\)]+(?=[A-Za-z\u0B80-\u0BFF\u0D80-\u0DFF(])/, "").replace(/[\s:\u2013\u2014-]+$/, "").replace(/\s+/g, " ").trim(); }
+  function parsePost(text) {
+    var lines = text.split(/\r?\n/), all = subIn(text), postSub = all.length === 1 ? all[0] : "", head = lines.filter(function (l) { return l.trim() && !/https?:\/\//.test(l); }).slice(0, 6).join(" "), ctxMed = medIn(head), ctxSub = postSub, group = "", hist = [], out = [], seen = {};
+    lines.forEach(function (line) {
+      var urls = line.match(/https?:\/\/[^\s]+/g);
+      if (!urls) {
+        var c = clean(line); if (!c || /depth of science|share|credit|visit our website|follow|channel link|our channel|join/i.test(c)) return;
+        if (!group) group = c.slice(0, 70); hist.push(c); if (hist.length > 3) hist.shift();
+        var s1 = subIn(line); if (s1.length === 1) ctxSub = s1[0]; var m1 = medIn(line); if (m1) ctxMed = m1; return;
+      }
+      urls.forEach(function (raw) {
+        var u = raw.replace(/[)\].,;]+$/, "");
+        if (!/drive\.google\.com|youtu\.?be|youtube\.com|whatsapp\.com\/channel\/[A-Za-z0-9]+\/\d+/.test(u) || seen[u]) return;
+        var name = clean(line.replace(raw, "")) || hist[hist.length - 1] || "Resource";
+        if (name.length < 14 && hist.length > 1 && !clean(line.replace(raw, ""))) name = hist[hist.length - 2] + " \u00b7 " + name;
+        seen[u] = 1; out.push({ n: name.slice(0, 90), s: ctxSub, m: ctxMed, k: /\/folders\//.test(u) ? "d" : "f", u: u, on: true });
+      });
+    });
+    return { group: group, items: out };
+  }
+  function selOf(opts, val, onc) { var s = document.createElement("select"); opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (o[0] === val) op.selected = true; s.appendChild(op); }); s.addEventListener("change", onc); return s; }
+  $("wpread").addEventListener("click", function () {
+    var r = parsePost($("wp").value); parsed = r.items; $("wpg").value = r.group || "New resources"; var box = $("wpl"); box.textContent = "";
+    if (!parsed.length) { $("wpbox").classList.add("hide"); return say("wpmsg", "No Drive / YouTube links found in this post.", false); }
+    $("wpbox").classList.remove("hide"); say("wpmsg", "Found " + parsed.length + " resources. Check subject and medium, then tap Add selected.", true);
+    var SO = [["", "Subject?"], ["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Maths"], ["ict", "ICT"], ["gen", "General"]], MO = [["", "Medium?"], ["EN", "English"], ["TA", "Tamil"], ["SI", "Sinhala"], ["TA\u00b7EN", "Tamil+English"], ["EN\u00b7SI", "English+Sinhala"]];
+    parsed.forEach(function (it) {
+      var row = document.createElement("div"); row.className = "brow"; row.style.gridTemplateColumns = "auto 1fr 1fr";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = true; cb.style.width = "22px"; cb.addEventListener("change", function () { it.on = cb.checked; });
+      var nm = document.createElement("input"); nm.value = it.n; nm.addEventListener("input", function () { it.n = nm.value; }); nm.style.gridColumn = "2 / 4";
+      row.appendChild(cb); row.appendChild(nm); row.appendChild(document.createElement("span")); row.appendChild(selOf(SO, it.s, function () { it.s = this.value; })); row.appendChild(selOf(MO, it.m, function () { it.m = this.value; })); box.appendChild(row);
+    });
+  });
+  $("wpadd").addEventListener("click", async function () {
+    var pick = parsed.filter(function (x) { return x.on; }); if (!pick.length) return say("wpmsg", "Nothing selected.", false);
+    if (pick.some(function (x) { return !x.s; })) return say("wpmsg", "Choose a subject for every selected row.", false);
+    var btn = this; btn.disabled = true; say("wpmsg", "Adding\u2026", true);
+    try {
+      var d = await readJson("resources.json", []), have = {}, n = 0, stamp = Date.now(), g = $("wpg").value.trim() || "New resources"; d.data.forEach(function (x) { have[x.u] = 1; });
+      pick.forEach(function (x, i) { if (have[x.u]) return; have[x.u] = 1; n++; d.data.unshift({ id: "r-" + stamp + "-" + i, s: x.s, g: g, n: x.n.trim() || "Resource", m: x.m, k: x.k, u: x.u, date: today() }); });
+      if (n) await writeJson("resources.json", d.data, d.sha, "Add resources from WhatsApp post");
+      say("wpmsg", "\u2705 Added " + n + (pick.length - n ? " (skipped " + (pick.length - n) + " duplicates)" : "") + ". Website updates in about a minute.", true);
+      if (n) { $("wp").value = ""; $("wpl").textContent = ""; $("wpbox").classList.add("hide"); parsed = []; showRes(); }
+    } catch (e) { say("wpmsg", e.message, false); }
+    btn.disabled = false;
+  });
+  // ---------- manage all resources (edit / hide) ----------
+  var PGF = { bio: "biology.html", chem: "chemistry.html", phy: "physics.html", maths: "maths.html", ict: "ict.html", gen: "general.html" };
+  async function ovr() { return await readJson("overrides.json", { hide: [], edit: {} }); }
+  function liveRES(sub) {
+    return new Promise(function (res) {
+      var f = document.createElement("iframe"); f.style.display = "none"; f.src = PGF[sub] + "?t=" + Date.now(); document.body.appendChild(f);
+      var tries = 0, iv = setInterval(function () { tries++; var w = f.contentWindow, ok = false; try { ok = w && w.RES && w.document.readyState === "complete" && tries > 6; } catch (e) {} if (ok || tries > 30) { clearInterval(iv); var out = []; try { w.RES.forEach(function (s) { if (s.id === sub) s.groups.forEach(function (g) { g.items.forEach(function (it) { out.push({ g: g.t.en, n: it.n.en, m: it.m || "", k: it.k, u: it.u }); }); }); }); } catch (e) {} f.remove(); res(out); } }, 400);
+    });
+  }
+  async function saveOvr(mut, okmsg) {
+    var o = await ovr(); o.data.hide = o.data.hide || []; o.data.edit = o.data.edit || {}; mut(o.data); await writeJson("overrides.json", o.data, o.sha, "Edit resources"); say("mgmsg", okmsg, true);
+  }
+  $("mgload").addEventListener("click", async function () {
+    var sub = $("mgs").value, q = $("mgq").value.trim().toLowerCase(), box = $("mglist"); box.textContent = ""; say("mgmsg", "Loading the " + $("mgs").selectedOptions[0].textContent + " page\u2026", true);
+    var list = await liveRES(sub), shown = 0; say("mgmsg", list.length + " resources on this page" + (q ? " (filtered)" : "") + ".", true);
+    list.forEach(function (it) {
+      if (q && (it.n + " " + it.g).toLowerCase().indexOf(q) < 0) return; if (++shown > 60) return;
+      var row = document.createElement("div"); row.className = "ad"; var t = document.createElement("div"); t.className = "t"; var b = document.createElement("b"); b.textContent = it.n; var sm = document.createElement("small"); sm.textContent = it.g + (it.m ? " \u00b7 " + it.m : ""); t.appendChild(b); t.appendChild(sm); row.appendChild(t);
+      var e1 = document.createElement("button"); e1.className = "g"; e1.textContent = "Edit"; e1.addEventListener("click", async function () {
+        var n = prompt("Name", it.n); if (n === null) return; var m = prompt("Medium (EN / TA / SI / TA\u00b7EN, or empty)", it.m); if (m === null) return; var g = prompt("Section title", it.g); if (g === null) return;
+        try { await saveOvr(function (o) { o.edit[it.u] = { n: n.trim() || it.n, m: m.trim(), g: g.trim() || it.g }; }, "\u2705 Saved. Website updates in about a minute."); b.textContent = n; sm.textContent = g + (m ? " \u00b7 " + m : ""); } catch (e) { say("mgmsg", e.message, false); }
+      });
+      var h1 = document.createElement("button"); h1.className = "d"; h1.textContent = "Hide"; h1.addEventListener("click", async function () {
+        if (!confirm("Hide from the website?\n\n" + it.n)) return; try { await saveOvr(function (o) { if (o.hide.indexOf(it.u) < 0) o.hide.push(it.u); }, "\u2705 Hidden. Website updates in about a minute."); row.remove(); } catch (e) { say("mgmsg", e.message, false); }
+      });
+      row.appendChild(e1); row.appendChild(h1); box.appendChild(row);
+    });
+    if (shown > 60) { var more = document.createElement("div"); more.className = "msg"; more.textContent = "Showing the first 60. Use Search to narrow down."; box.appendChild(more); }
+  });
+  $("mghid").addEventListener("click", async function () {
+    var box = $("mglist"); box.textContent = ""; try {
+      var o = await ovr(), h = o.data.hide || []; say("mgmsg", h.length ? h.length + " hidden resources." : "Nothing is hidden.", true);
+      h.forEach(function (u) { var row = document.createElement("div"); row.className = "ad"; var t = document.createElement("div"); t.className = "t"; var b = document.createElement("b"); b.textContent = u.replace(/^https?:\/\/(www\.)?/, ""); t.appendChild(b); row.appendChild(t);
+        var x = document.createElement("button"); x.className = "g"; x.textContent = "Unhide"; x.addEventListener("click", async function () { try { await saveOvr(function (d) { d.hide = d.hide.filter(function (y) { return y !== u; }); }, "\u2705 Visible again. Website updates in about a minute."); row.remove(); } catch (e) { say("mgmsg", e.message, false); } }); row.appendChild(x); box.appendChild(row); });
+    } catch (e) { say("mgmsg", e.message, false); }
+  });
   // ---------- doubts ----------
   var dfiles = [], dedit = null;
   function resetD() { dedit = null; ["dq", "da"].forEach(function (k) { $(k).value = ""; }); $("dph").value = ""; $("dpv").textContent = ""; dfiles = []; $("dpost").textContent = "Post answer"; $("dcancel").classList.add("hide"); }
@@ -363,6 +506,260 @@ a{color:var(--ac)}
       say("dqmsg", "\u2705 Added! It will show on the Ask page in about a minute.", true);
       ["dqq", "dqa", "dql"].forEach(function (k) { $(k).value = ""; }); $("dqp").value = ""; $("dqv").textContent = ""; dfiles = []; showDq();
     } catch (e) { say("dqmsg", e.message, false); }
+    btn.disabled = false;
+  });
+
+  // ---------- smart paste, edit resources, edit site text ----------
+  var PSUB = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Combined Maths", ict: "ICT", gen: "General" }, PG = { bio: "biology.html", chem: "chemistry.html", phy: "physics.html", maths: "maths.html", ict: "ict.html", gen: "general.html" };
+  var SKW = [["bio", /biolog/i], ["chem", /chem/i], ["phy", /physic/i], ["maths", /math|combined/i], ["ict", /\bict\b|\bgit\b/i]];
+  function subjOf(t) { for (var i = 0; i < SKW.length; i++) if (SKW[i][1].test(t)) return SKW[i][0]; return ""; }
+  function medOf(t) { var ta = /tamil/i.test(t), en = /english/i.test(t); return ta && en ? "TA\u00b7EN" : ta ? "TA" : /sinhala/i.test(t) ? "SI" : en ? "EN" : ""; }
+  function clean(t) { return t.replace(/https?:\/\/\S+/g, "").replace(/[*_`>~]/g, "").replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "").replace(/^[\s\-\u2013\u2014\u2022\u25CF\d.)\]:]+/, "").replace(/[\s:|\-\u2013\u2014]+$/, "").trim(); }
+  function parsePost(text) {
+    var lines = text.split(/\r?\n/), curS = "", curM = "", gt = "", last = "", out = [], allS = subjOf(text), allM = medOf(text);
+    lines.forEach(function (raw) {
+      var m = raw.match(/https?:\/\/\S+/), cl = clean(raw);
+      if (m) {
+        var u = m[0].replace(/[)\]]+$/, ""); if (/whatsapp\.com|chat\.whatsapp|zoom\.us|t\.me\//i.test(u)) return;
+        var name = clean(raw.slice(0, raw.indexOf(m[0]))) || last || "Resource", s = curS || allS || "gen";
+        if (name.length <= 24 && s !== "gen" && !subjOf(name)) name += " \u00b7 " + PSUB[s];
+        out.push({ u: u, n: name, m: curM || allM, s: s, g: gt || "New resources", k: /\/folders\//.test(u) ? "d" : "f" }); return;
+      }
+      if (!cl || cl.length < 2) return;
+      var s2 = subjOf(cl), m2 = medOf(cl); if (s2) curS = s2; if (m2 && cl.length < 70) curM = m2;
+      if (!gt && cl.length > 3) gt = cl.slice(0, 80); last = cl;
+    });
+    return out;
+  }
+  var wrows = [];
+  function selOpts(sel, opts, val) { opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; if (o[0] === val) op.selected = true; sel.appendChild(op); }); return sel; }
+  $("wread").addEventListener("click", function () {
+    var list = parsePost($("wp").value), box = $("wprev"); box.textContent = ""; wrows = [];
+    if (!list.length) { say("wmsg", "No Drive / YouTube links found in this text.", false); $("wact").classList.add("hide"); return; }
+    list.forEach(function (x) {
+      var row = document.createElement("div"); row.className = "prow";
+      var top = document.createElement("label"); top.style.cssText = "display:flex;gap:8px;align-items:center;margin:0 0 6px;color:var(--fg)"; var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = true; cb.style.width = "auto"; top.appendChild(cb); top.appendChild(document.createTextNode(x.k === "d" ? "Folder" : "File"));
+      var nm = document.createElement("input"); nm.type = "text"; nm.value = x.n; var r3 = document.createElement("div"); r3.className = "r3";
+      var ss = selOpts(document.createElement("select"), Object.keys(PSUB).map(function (k) { return [k, PSUB[k]]; }), x.s), mm = selOpts(document.createElement("select"), [["EN", "English"], ["TA", "Tamil"], ["SI", "Sinhala"], ["TA\u00b7EN", "Tamil + English"], ["", "Not stated"]], x.m);
+      var gi = document.createElement("input"); gi.type = "text"; gi.value = x.g; gi.placeholder = "Section title"; gi.style.marginTop = "8px";
+      r3.appendChild(ss); r3.appendChild(mm); row.appendChild(top); row.appendChild(nm); row.appendChild(r3); row.appendChild(gi); box.appendChild(row); wrows.push({ x: x, cb: cb, nm: nm, ss: ss, mm: mm, gi: gi });
+    });
+    say("wmsg", "Found " + list.length + " resources. Check them, then tap Add selected.", true); $("wact").classList.remove("hide");
+  });
+  $("wadd").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; say("wmsg", "Adding\u2026", true);
+    try {
+      var d = await readJson("resources.json", []), have = {}, added = 0, skipped = 0, stamp = Date.now(), day = new Date().toISOString().slice(0, 10);
+      d.data.forEach(function (x) { have[x.u] = 1; });
+      wrows.forEach(function (w, i) { if (!w.cb.checked) return; if (have[w.x.u]) { skipped++; return; } have[w.x.u] = 1; added++; d.data.unshift({ id: "r-" + stamp + "-" + i, s: w.ss.value, g: w.gi.value.trim() || "New resources", n: w.nm.value.trim() || "Resource", m: w.mm.value, k: w.x.k, u: w.x.u, date: day }); });
+      if (added) await writeJson("resources.json", d.data, d.sha, "Add resources from post");
+      say("wmsg", "\u2705 Added " + added + (skipped ? " (skipped " + skipped + " already added)" : "") + ". Website updates in about a minute.", true);
+      if (added) { $("wp").value = ""; $("wprev").textContent = ""; $("wact").classList.add("hide"); wrows = []; showRes(); }
+    } catch (e) { say("wmsg", e.message, false); }
+    btn.disabled = false;
+  });
+  function loadFrame(page) { return new Promise(function (ok) { var f = document.createElement("iframe"); f.style.cssText = "position:absolute;left:-9999px;width:420px;height:300px;border:0"; f.onload = function () { setTimeout(function () { ok(f); }, 2200); }; f.src = page + "?raw=1&t=" + Date.now(); document.body.appendChild(f); }); }
+  var mitems = [], mov = null;
+  function renderM() {
+    var box = $("mlist"), q = $("mq").value.trim().toLowerCase(), shown = 0; box.textContent = "";
+    mitems.forEach(function (it) {
+      var nm = (mov.data.rename && mov.data.rename[it.u]) || it.n; if (q && (nm + " " + it.g).toLowerCase().indexOf(q) < 0) return; if (++shown > 80) return;
+      var off = (mov.data.hide || []).indexOf(it.u) >= 0, row = document.createElement("div"); row.className = "mr" + (off ? " off" : "");
+      var inp = document.createElement("input"); inp.type = "text"; inp.value = nm; inp.addEventListener("input", function () { mov.data.rename = mov.data.rename || {}; if (inp.value.trim() && inp.value.trim() !== it.n) mov.data.rename[it.u] = inp.value.trim(); else delete mov.data.rename[it.u]; });
+      var t2 = document.createElement("div"); t2.className = "t2";
+      var md = selOpts(document.createElement("select"), [["EN", "English"], ["TA", "Tamil"], ["SI", "Sinhala"], ["TA\u00b7EN", "Tamil + English"], ["", "Not stated"]], (mov.data.med && mov.data.med[it.u] !== undefined) ? mov.data.med[it.u] : it.m); md.style.width = "auto";
+      md.addEventListener("change", function () { mov.data.med = mov.data.med || {}; if (md.value !== it.m) mov.data.med[it.u] = md.value; else delete mov.data.med[it.u]; });
+      var hb = document.createElement("button"); hb.className = off ? "g" : "d"; hb.textContent = off ? "Restore" : "Hide"; hb.addEventListener("click", function () { mov.data.hide = mov.data.hide || []; var i = mov.data.hide.indexOf(it.u); if (i >= 0) mov.data.hide.splice(i, 1); else mov.data.hide.push(it.u); renderM(); });
+      var sm = document.createElement("small"); sm.textContent = it.g; t2.appendChild(md); t2.appendChild(hb); row.appendChild(inp); row.appendChild(t2); row.appendChild(sm); box.appendChild(row);
+    });
+    if (!shown) box.textContent = "No matches."; else if (shown > 80) { var more = document.createElement("small"); more.textContent = "Showing 80 of " + shown + ". Type in Search to narrow down."; box.appendChild(more); }
+  }
+  $("mq").addEventListener("input", function () { if (mitems.length) renderM(); });
+  $("mload").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; say("mmsg", "Loading the page\u2026", true);
+    try {
+      var f = await loadFrame(PG[$("ms").value]), RS = f.contentWindow.RES || [], s = RS.filter(function (x) { return x.id === $("ms").value; })[0]; mitems = [];
+      if (s) s.groups.forEach(function (g) { g.items.forEach(function (it) { mitems.push({ u: it.u, n: it.n.en, m: it.m || "", g: g.t.en }); }); }); f.remove();
+      mov = await readJson("overrides.json", { hide: [], rename: {}, med: {} }); mov.data.hide = mov.data.hide || []; mov.data.rename = mov.data.rename || {}; mov.data.med = mov.data.med || {};
+      renderM(); $("msave").classList.remove("hide"); say("mmsg", mitems.length + " resources loaded.", true);
+    } catch (e) { say("mmsg", e.message, false); }
+    btn.disabled = false;
+  });
+  $("msave").addEventListener("click", async function () { say("mmsg", "Saving\u2026", true); try { var cur = await readJson("overrides.json", {}); await writeJson("overrides.json", mov.data, cur.sha, "Edit resources"); say("mmsg", "\u2705 Saved. Website updates in about a minute.", true); } catch (e) { say("mmsg", e.message, false); } });
+  var tbase = {}, tov = null;
+  function renderT() {
+    var box = $("tlist"), q = $("tq").value.trim().toLowerCase(), shown = 0; box.textContent = "";
+    Object.keys(tbase).forEach(function (k) {
+      var cur = tov.data[k] !== undefined ? tov.data[k] : tbase[k]; if (q && (k + " " + cur).toLowerCase().indexOf(q) < 0) return; if (++shown > 60) return;
+      var row = document.createElement("div"); row.className = "mr"; var inp = cur.length > 70 ? document.createElement("textarea") : document.createElement("input"); if (inp.tagName === "TEXTAREA") inp.style.minHeight = "90px"; else inp.type = "text"; inp.value = cur;
+      inp.addEventListener("input", function () { if (inp.value !== tbase[k]) tov.data[k] = inp.value; else delete tov.data[k]; });
+      var sm = document.createElement("small"); sm.textContent = k; row.appendChild(inp); row.appendChild(sm); box.appendChild(row);
+    });
+    if (!shown) box.textContent = "No matches.";
+  }
+  $("tq").addEventListener("input", function () { if (Object.keys(tbase).length) renderT(); });
+  $("tload").addEventListener("click", async function () {
+    var btn = this; btn.disabled = true; say("tmsg", "Loading\u2026", true);
+    try {
+      var f = await loadFrame("index.html"), I = (f.contentWindow.I18N || {}).en || {}; tbase = {}; Object.keys(I).forEach(function (k) { if (typeof I[k] === "string") tbase[k] = I[k]; }); f.remove();
+      tov = await readJson("texts.json", {}); renderT(); $("tsave").classList.remove("hide"); say("tmsg", Object.keys(tbase).length + " texts loaded.", true);
+    } catch (e) { say("tmsg", e.message, false); }
+    btn.disabled = false;
+  });
+  $("tsave").addEventListener("click", async function () { say("tmsg", "Saving\u2026", true); try { var cur = await readJson("texts.json", {}); await writeJson("texts.json", tov.data, cur.sha, "Edit site text"); say("tmsg", "\u2705 Saved. Website updates in about a minute.", true); } catch (e) { say("tmsg", e.message, false); } });
+
+  // ---------- paste WhatsApp posts ----------
+  function cleanT(s) { return String(s).replace(/[`*_>~]/g, "").replace(/[^\p{L}\p{N}\s&+()\-\u2013\u00b7.,\/:'\u2019]/gu, "").replace(/\s+/g, " ").trim().replace(/[:\-\u2013]+$/, "").trim(); }
+  function skipUrl(u) { if (/whatsapp\.com\/channel\//.test(u)) return !/channel\/[^\/]+\/\d+/.test(u); return /chat\.whatsapp|zoom\.us|github\.io/.test(u); }
+  function detS(l) { var T = [["phy", /physics|\u269B|\bphy\b/i], ["chem", /chemistry|\uD83E\uDDEA|\bchem\b/i], ["bio", /biology|\uD83E\uDDEC|\bbio\b/i], ["maths", /combined math|\bmaths?\b|\uD83D\uDCD0|pure math|applied math/i], ["ict", /\bICT\b|\bGIT\b/]]; for (var i = 0; i < T.length; i++) if (T[i][1].test(l)) return T[i][0]; return ""; }
+  function detM(l) { var ta = /tamil|\bTM\b/i.test(l), en = /english|\bEM\b/i.test(l), si = /sinhala|\bSM\b/i.test(l); return ta && en ? "TA\u00b7EN" : ta ? "TA" : si && en ? "EN\u00b7SI" : si ? "SI" : en ? "EN" : ""; }
+  function parsePosts(t) {
+    var out = [], ctx = { s: "", m: "", g: "" }, prev = "";
+    t.split(/\r?\n/).forEach(function (raw) {
+      var l = raw.trim(); if (!l) return;
+      if (/^\[\d{1,2}\/\d{1,2},\s*\d/.test(l)) { ctx = { s: "", m: "", g: "" }; prev = ""; l = l.replace(/^\[[^\]]*\]\s*[^:]*:\s*/, ""); if (!l) return; }
+      var um = l.match(/https?:\/\/\S+/);
+      if (um) {
+        var u = um[0].replace(/[)\].,]+$/, ""); if (skipUrl(u)) return;
+        var nm = cleanT(l.replace(um[0], "")) || cleanT(prev) || ctx.g || "Resource";
+        out.push({ u: u, n: nm.slice(0, 90), s: ctx.s, m: ctx.m, g: ctx.g || "Imported", k: /\/folders\//.test(u) ? "d" : "f" });
+      } else {
+        var c = cleanT(l); if (!c) return; var s = detS(l), m = detM(l); if (s) ctx.s = s; if (m) ctx.m = m; if (!ctx.g && c.length > 5) ctx.g = c.slice(0, 70); prev = l;
+      }
+    });
+    return out;
+  }
+  var parsed = [];
+  function selEl(opts, val, cb) { var s = document.createElement("select"); opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; s.appendChild(op); }); s.value = val; s.addEventListener("change", function () { cb(s.value); }); return s; }
+  function drawImport() {
+    var box = $("wpl"); box.textContent = "";
+    parsed.forEach(function (it) {
+      var r = document.createElement("div"); r.className = "imp" + (it.have ? " have" : ""); var l = document.createElement("div"); l.className = "l";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = it.on; cb.addEventListener("change", function () { it.on = cb.checked; }); l.appendChild(cb);
+      var nm = document.createElement("input"); nm.type = "text"; nm.value = it.n; nm.addEventListener("input", function () { it.n = nm.value; }); l.appendChild(nm); r.appendChild(l);
+      var s = document.createElement("div"); s.className = "s";
+      s.appendChild(selEl([["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Maths"], ["ict", "ICT"], ["gen", "General"]], it.s, function (v) { it.s = v; }));
+      s.appendChild(selEl([["", "Medium?"], ["EN", "English"], ["TA", "Tamil"], ["SI", "Sinhala"], ["TA\u00b7EN", "Tamil + English"], ["EN\u00b7SI", "English + Sinhala"]], it.m, function (v) { it.m = v; }));
+      var g = document.createElement("input"); g.type = "text"; g.value = it.g; g.addEventListener("input", function () { it.g = g.value; }); s.appendChild(g); r.appendChild(s);
+      if (it.have) { var h = document.createElement("small"); h.textContent = "Already on the website (skipped)"; r.appendChild(h); }
+      box.appendChild(r);
+    });
+    $("wpa").classList.remove("hide");
+    say("wpm", parsed.length + " links found, " + parsed.filter(function (x) { return x.on; }).length + " new. Check subject / medium, then tap Add selected.", true);
+  }
+  $("wpr").addEventListener("click", async function () {
+    var items = parsePosts($("wpt").value); if (!items.length) return say("wpm", "No links found in the pasted text.", false);
+    say("wpm", "Checking what is already on the website\u2026", true); var site = "";
+    try {
+      var pages = ["biology", "chemistry", "physics", "maths", "ict", "general"], txt = await Promise.all(pages.map(function (p) { return fetch(p + ".html?t=" + Date.now()).then(function (r) { return r.text(); }).catch(function () { return ""; }); }));
+      site = txt.join("\n"); var rj = await readJson("resources.json", []); site += JSON.stringify(rj.data);
+    } catch (e) {}
+    var seen = {}; parsed = items.filter(function (x) { if (seen[x.u]) return false; seen[x.u] = 1; return true; });
+    parsed.forEach(function (it) { var id = /\/(?:file\/d|folders)\/([^\/?]+)/.exec(it.u); it.have = site.indexOf(id ? id[1] : it.u) >= 0; it.on = !it.have; if (!it.s) it.s = "gen"; });
+    drawImport();
+  });
+  $("wpa").addEventListener("click", async function () {
+    var sel = parsed.filter(function (x) { return x.on; }); if (!sel.length) return say("wpm", "Nothing selected.", false);
+    var btn = this; btn.disabled = true; say("wpm", "Adding\u2026", true);
+    try {
+      var d = await readJson("resources.json", []), have = {}, n = 0, stamp = Date.now(); d.data.forEach(function (x) { have[x.u] = 1; });
+      sel.forEach(function (x, i) { if (have[x.u]) return; have[x.u] = 1; n++; d.data.unshift({ id: "r-" + stamp + "-" + i, s: x.s, g: x.g || "Imported", n: x.n || "Resource", m: x.m, k: x.k, u: x.u, date: today() }); });
+      if (n) await writeJson("resources.json", d.data, d.sha, "Import resources");
+      say("wpm", "\u2705 Added " + n + ". Website updates in about a minute.", true); parsed = []; $("wpl").textContent = ""; $("wpt").value = ""; $("wpa").classList.add("hide"); showRes();
+    } catch (e) { say("wpm", e.message, false); }
+    btn.disabled = false;
+  });
+
+  // ---------- manage: edit / hide any resource, home texts ----------
+  var SITE = { hide: [], rename: {}, hideGroups: [], texts: {} }, mgLoaded = false, mgRES = null, mgDirty = 0, mgSha = null;
+  function dirty() { mgDirty++; $("mgd").textContent = "Unsaved changes: " + mgDirty; }
+  function drawMg() {
+    var sub = $("mgs").value, q = $("mgf").value.trim().toLowerCase(), box = $("mgl"), shown = 0; box.textContent = "";
+    var s = (mgRES || []).filter(function (x) { return x.id === sub; })[0]; if (!s) { box.textContent = "No resources for this subject."; }
+    else s.groups.slice().forEach(function (g) {
+      var items = g.items.filter(function (it) { return !q || it.n.en.toLowerCase().indexOf(q) >= 0; }); if (!items.length) return;
+      var h = document.createElement("div"); h.className = "grp"; var t = document.createElement("span"); t.textContent = g.t.en + " (" + items.length + ")"; h.appendChild(t);
+      var hb = document.createElement("button"); hb.className = "d"; hb.textContent = "Hide group"; hb.addEventListener("click", function () { if (!confirm("Hide the whole section?\n\n" + g.t.en)) return; SITE.hideGroups.push(sub + "|" + g.t.en); s.groups.splice(s.groups.indexOf(g), 1); dirty(); drawMg(); }); h.appendChild(hb); box.appendChild(h);
+      items.slice(0, 150).forEach(function (it) {
+        shown++; box.appendChild(mkRow("", it.n.en, (it.m || "") + " \u00b7 " + (it.k === "folder" ? "Folder" : "File"), [
+          { t: "Rename", c: "g", f: function () { var nn = prompt("New name", it.n.en); if (nn && nn.trim()) { SITE.rename[it.u] = nn.trim(); it.n = { en: nn.trim(), ta: nn.trim(), si: nn.trim() }; dirty(); drawMg(); } } },
+          { t: "Hide", c: "d", f: function () { SITE.hide.push(it.u); g.items.splice(g.items.indexOf(it), 1); dirty(); drawMg(); } }]));
+      });
+    });
+    var hb2 = $("mgh"); hb2.textContent = SITE.hide.length ? "" : "None";
+    SITE.hide.forEach(function (u) { hb2.appendChild(mkRow("", u.length > 60 ? u.slice(0, 58) + "\u2026" : u, "hidden", [{ t: "Restore", c: "g", f: function () { SITE.hide.splice(SITE.hide.indexOf(u), 1); dirty(); drawMg(); } }])); });
+  }
+  async function initMg() {
+    if (mgLoaded) return; mgLoaded = true; say("mgm", "Loading all resources\u2026", true);
+    try {
+      var d = await readJson("site.json", {}); mgSha = d.sha; SITE = { hide: d.data.hide || [], rename: d.data.rename || {}, hideGroups: d.data.hideGroups || [], texts: d.data.texts || {} };
+      ["eyebrow", "h1", "lede"].forEach(function (k) { $("tx_" + k).value = SITE.texts[k] || ""; });
+      await new Promise(function (res) { var f = document.createElement("iframe"); f.style.display = "none"; f.src = "index.html"; f.onload = function () { setTimeout(function () { mgRES = f.contentWindow.RES; res(); }, 2000); }; document.body.appendChild(f); });
+      say("mgm", "", true); drawMg();
+    } catch (e) { mgLoaded = false; say("mgm", e.message, false); }
+  }
+  document.querySelector('#tabs [data-t="mg"]').addEventListener("click", initMg);
+  $("mgs").addEventListener("change", drawMg); $("mgf").addEventListener("input", drawMg);
+  $("mgsave").addEventListener("click", async function () {
+    var t = {}; ["eyebrow", "h1", "lede"].forEach(function (k) { var v = $("tx_" + k).value.trim(); if (v) t[k] = v; }); SITE.texts = t; say("mgm2", "Saving\u2026", true);
+    try { var cur = await readJson("site.json", {}); await writeJson("site.json", { hide: SITE.hide, rename: SITE.rename, hideGroups: SITE.hideGroups, texts: SITE.texts }, cur.sha, "Update site"); mgDirty = 0; $("mgd").textContent = ""; say("mgm2", "\u2705 Saved. Website updates in about a minute.", true); } catch (e) { say("mgm2", e.message, false); }
+  });
+
+  // ---------- smart paste ----------
+  var SPR = [];
+  var SPS = [["bio", /biolog/i], ["chem", /chemist/i], ["phy", /physic/i], ["maths", /combined\s*math|pure\s*math|applied\s*math|\bmaths?\b/i], ["ict", /\bict\b|\bgit\b/i]];
+  var SPN = /depth of science|^share|quality learning|free access|credit|^updated?\b|ongoing|follow for|visit our website|^channel|^join|pass it on|help someone|all updated|other papers|ongoing papers|^dos\b/i;
+  function spClean(t) { return t.replace(/[`*_~>|]/g, " ").replace(/^[^\p{L}\p{N}(]+/u, "").replace(/[\s:\-\u2014\u2013=\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\u{1F3FB}-\u{1F3FF}]+$/u, "").replace(/\s{2,}/g, " ").trim(); }
+  function spSub(line) { var f = SPS.filter(function (s) { return s[1].test(line); }); return f.length === 1 ? f[0][0] : null; }
+  function spMed(line) { var t = /tamil|\btm\b/i.test(line), e = /english|\bem\b/i.test(line), s = /sinhala|\bsm\b/i.test(line); if (t && e) return "TA\u00b7EN"; if (e && s) return "EN\u00b7SI"; return t ? "TA" : e ? "EN" : s ? "SI" : null; }
+  function spParse(text) {
+    var posts = text.split(/\n?\[\d{1,2}\/\d{1,2}, [^\]]+\][^:\n]*:/).filter(function (p) { return p.trim(); }), out = [];
+    posts.forEach(function (post) {
+      var sub = "gen", med = "", grp = "", pend = [], gotGrp = false;
+      post.split("\n").forEach(function (raw) {
+        var line = raw.trim(); if (!line) return;
+        var um = line.match(/https?:\/\/[^\s)]+/);
+        if (!um) {
+          var c = spClean(line); if (!c) return;
+          var s2 = spSub(c); if (s2) sub = s2; var m2 = spMed(c); if (m2) med = m2;
+          if (!c.replace(/biology|chemistry|physics|combined|maths?|pure|applied|ict|git|tamil|english|sinhala|medium|and|&|[-\u2013\u2014|\u00b7:,\s]/gi, "")) return;
+          if (!gotGrp && /papers?|notes?|resources?|collection|tutes?|tutorial|books?|marking|mcq|revision|syllabus|recording|seminar|practical|study|handwritten/i.test(c)) { grp = c.slice(0, 70); gotGrp = true; return; }
+          if (SPN.test(c) || c.length < 2) return; pend.push(c); return;
+        }
+        var u = um[0].replace(/[.,]+$/, "");
+        if (/chat\.whatsapp\.com|zoom\.us|github\.io/i.test(u) || /whatsapp\.com\/channel\/[\w-]+\/?$/i.test(u) || /^https:\/\/www\.youtube\.com\/live\//i.test(u) && false) { pend = []; return; }
+        var before = spClean(line.replace(u, "")), nm = pend.slice(-2).join(" \u00b7 "); if (before && !SPN.test(before)) nm = before; pend = [];
+        var ctx = nm; var s3 = spSub(ctx) || sub, m3 = spMed(ctx) || med;
+        out.push({ on: true, s: s3, g: grp || "New resources", n: (nm || "Resource").slice(0, 90), m: m3, k: /\/folders\//.test(u) ? "d" : "f", u: u });
+      });
+    });
+    return out;
+  }
+  function spDraw() {
+    var box = $("spl"); box.textContent = ""; $("spbar").classList.toggle("hide", !SPR.length);
+    SPR.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "brow";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = r.on; cb.style.cssText = "width:22px;height:22px;justify-self:start"; cb.addEventListener("change", function () { r.on = cb.checked; });
+      var nm = document.createElement("input"); nm.value = r.n; nm.addEventListener("input", function () { r.n = nm.value; });
+      var ss = document.createElement("select"); [["bio", "Biology"], ["chem", "Chemistry"], ["phy", "Physics"], ["maths", "Maths"], ["ict", "ICT"], ["gen", "General"]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; ss.appendChild(op); }); ss.value = r.s; ss.addEventListener("change", function () { r.s = ss.value; });
+      var mm = document.createElement("select"); [["", "Medium?"], ["EN", "English"], ["TA", "Tamil"], ["SI", "Sinhala"], ["TA\u00b7EN", "Tamil + English"], ["EN\u00b7SI", "English + Sinhala"]].forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; mm.appendChild(op); }); mm.value = r.m || ""; mm.addEventListener("change", function () { r.m = mm.value; });
+      var gg = document.createElement("input"); gg.value = r.g; gg.placeholder = "Section title"; gg.addEventListener("input", function () { r.g = gg.value; }); gg.style.gridColumn = "1/-1";
+      var lk = document.createElement("small"); lk.textContent = r.u.slice(0, 70); lk.style.cssText = "grid-column:1/-1;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+      row.appendChild(cb); row.appendChild(nm); row.appendChild(ss); row.appendChild(mm); row.appendChild(gg); row.appendChild(lk); box.appendChild(row);
+    });
+  }
+  $("spa").addEventListener("click", function () { SPR = spParse($("spt").value); say("spm", SPR.length ? "Found " + SPR.length + " resources. Check them, then tap Add selected." : "No links found in that text.", !!SPR.length); spDraw(); });
+  $("spc").addEventListener("click", function () { $("spt").value = ""; SPR = []; $("spm").textContent = ""; $("spm2").textContent = ""; spDraw(); });
+  $("spadd").addEventListener("click", async function () {
+    var pick = SPR.filter(function (r) { return r.on && r.n.trim(); }); if (!pick.length) return say("spm2", "Nothing selected.", false);
+    var btn = this; btn.disabled = true; say("spm2", "Adding\u2026", true);
+    try {
+      var d = await readJson("resources.json", []), have = {}, added = 0, skipped = 0, stamp = Date.now(); d.data.forEach(function (x) { have[x.u] = 1; });
+      pick.slice().reverse().forEach(function (r, i) { if (have[r.u]) { skipped++; return; } have[r.u] = 1; added++; d.data.unshift({ id: "r-" + stamp + "-" + i, s: r.s, g: r.g.trim() || "New resources", n: r.n.trim(), m: r.m, k: r.k, u: r.u, date: new Date().toISOString().slice(0, 10) }); });
+      if (added) await writeJson("resources.json", d.data, d.sha, "Add resources (smart paste)");
+      say("spm2", "\u2705 Added " + added + (skipped ? " (skipped " + skipped + " duplicates)" : "") + ". Website updates in about a minute.", true);
+      if (added) { SPR = []; $("spt").value = ""; spDraw(); showRes(); }
+    } catch (e) { say("spm2", e.message, false); }
     btn.disabled = false;
   });
   // ---------- connect, install ----------
