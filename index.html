@@ -2063,5 +2063,26 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   fetch("qotd.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (j) { if (j && j.length) { extra = j.filter(function (x) { return !x.t || x.t === "mcq"; }).map(function (x) { if (x.c) { x.a = x.c - 1; x.date = x.on; if (x.s === "oth") x.s = "gen"; } return x; }).filter(function (x) { return x.o; }); render(); } }).catch(function () {});
 })();
 </script>
+<style>
+header .subnav { flex-wrap: wrap; overflow: visible; }
+.menubtn { display: none; }
+@media (max-width: 700px) {
+  header .subnav .menubtn { display: block; flex: 1; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 600 .95rem var(--font-body); cursor: pointer; }
+  header .subnav a { display: none; }
+  header .subnav.menu-open a { display: block; flex: 1 1 calc(50% - 6px); text-align: center; padding: 10px 6px; }
+}
+</style>
+<script>
+(function () {
+  var nav = document.querySelector("header .subnav"); if (!nav) return;
+  var here = nav.querySelector('a[aria-current="page"]'), b = document.createElement("button");
+  b.type = "button"; b.className = "menubtn"; b.setAttribute("aria-expanded", "false");
+  function label(open) { b.textContent = open ? "\u2715 Close" : "\u2630 " + (here ? here.textContent.trim() : "Menu") + " \u25BE"; }
+  label(false);
+  b.addEventListener("click", function () { var open = nav.classList.toggle("menu-open"); b.setAttribute("aria-expanded", open); here = nav.querySelector('a[aria-current="page"]'); label(open); });
+  nav.appendChild(b); nav.insertBefore(b, nav.querySelector("a"));
+})();
+</script>
+<a href="https://wa.me/94788538904?text=Depth%20of%20Science%20feedback%3A%20" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#0b7a85;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none">💬 Feedback</a>
 </body>
 </html>

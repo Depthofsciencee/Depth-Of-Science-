@@ -491,7 +491,7 @@ body[data-page="ask"] { --accent: #7c3aed; --accent-fg: #fff; }
       <a class="btn small" data-join href="https://whatsapp.com/channel/0029VamYa7D6xCSPUPuZzS1J" target="_blank" rel="noopener" data-i="joinShort">Join channel</a>
     </div>
   </div>
-<nav class="wrap subnav" aria-label="Subjects"><button type="button" class="sbtn" id="sopen" aria-label="Search resources">🔍</button><a href="index.html" data-p="home" data-i="home">Home</a><a href="biology.html" data-p="bio" data-i="s1">Biology</a><a href="chemistry.html" data-p="chem" data-i="s2">Chemistry</a><a href="physics.html" data-p="phy" data-i="s3">Physics</a><a href="maths.html" data-p="maths" data-i="s4">Combined Maths</a><a href="ict.html" data-p="ict" data-i="s5">ICT</a><a href="general.html" data-p="gen" data-i="gen">General</a><a href="ads.html" data-p="ads">📢 Ads</a><a href="ask.html" data-p="ask">❓ Ask</a></nav>
+<nav class="wrap subnav" aria-label="Subjects"><button type="button" class="sbtn" id="sopen" aria-label="Search resources">🔍</button><a href="index.html" data-p="home" data-i="home">Home</a><a href="biology.html" data-p="bio" data-i="s1">Biology</a><a href="chemistry.html" data-p="chem" data-i="s2">Chemistry</a><a href="physics.html" data-p="phy" data-i="s3">Physics</a><a href="maths.html" data-p="maths" data-i="s4">Combined Maths</a><a href="ict.html" data-p="ict" data-i="s5">ICT</a><a href="general.html" data-p="gen" data-i="gen">General</a><a href="ads.html" data-p="ads">📢 Ads</a><a href="ask.html" data-p="ask">❓ Ask</a><a href="daily.html" data-p="daily">📅 Daily</a></nav>
 </header>
 <main id="top">
   <div class="wrap phero">
@@ -1760,9 +1760,11 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !so.hidden) closeS(); });
   var sp = document.getElementById("splash");
   if (sp) { try { if (sessionStorage.getItem("dos-splash")) sp.remove(); else sessionStorage.setItem("dos-splash", "1"); } catch (e) {} }
-  fetch("resources.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
-    if (!list || !list.length || typeof RES === "undefined") return;
-    var changed = false;
+  var RAW = /[?&]raw=1/.test(location.search);
+  function jf(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  Promise.all([jf("resources.json"), RAW ? null : jf("overrides.json"), RAW ? null : jf("texts.json")]).then(function (r) {
+    if (typeof RES === "undefined") return;
+    var list = r[0] || [], ov = r[1], tx = r[2], changed = false;
     list.slice().reverse().forEach(function (x) {
       var s = RES.filter(function (q) { return q.id === x.s; })[0];
       if (!s) { s = { id: x.s, nameKey: SK[x.s], name: L(SN[x.s]), code: SC[x.s], groups: [] }; RES.push(s); }
@@ -1771,8 +1773,20 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
       if (!g) { g = { t: L(x.g), items: [] }; s.groups.unshift(g); }
       g.items.unshift({ n: L(x.n), m: x.m, k: x.k === "d" ? "folder" : "file", u: x.u }); changed = true;
     });
+    if (ov) {
+      var hide = {}; (ov.hide || []).forEach(function (u) { hide[u] = 1; });
+      RES.forEach(function (s) {
+        s.groups.forEach(function (g) { g.items = g.items.filter(function (it) {
+          if (hide[it.u]) { changed = true; return false; }
+          if (ov.rename && ov.rename[it.u]) { it.n = L(ov.rename[it.u]); changed = true; }
+          if (ov.med && ov.med[it.u] !== undefined) { it.m = ov.med[it.u]; changed = true; }
+          return true; }); });
+        s.groups = s.groups.filter(function (g) { return g.items.length; });
+      });
+    }
+    if (tx && typeof I18N !== "undefined") { Object.keys(tx).forEach(function (k) { I18N.en[k] = tx[k]; }); setLang(MED); }
     if (changed) { renderLibrary(); refreshCounts(); if (window.reveal) reveal(); }
-  }).catch(function () {});
+  });
   function applyMed(anim) {
     document.documentElement.setAttribute("data-med", typeof MED === "undefined" ? "all" : MED);
     medUI(anim);
@@ -1805,6 +1819,14 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
     hit("views"); hit("p-" + pg); hit("d-" + ymd);
     if (!localStorage.getItem("dos-uv")) { localStorage.setItem("dos-uv", "1"); hit("uv"); }
   })();
+  function applySite(j) {
+    if (!j) return;
+    if (j.texts && typeof I18N !== "undefined") Object.keys(j.texts).forEach(function (k) { if (typeof j.texts[k] === "string") I18N.en[k] = j.texts[k]; });
+    if (/^https:\/\//.test(j.channel || "")) Array.prototype.forEach.call(document.querySelectorAll("[data-join]"), function (a) { a.href = j.channel; });
+    if (typeof setLang === "function" && typeof MED !== "undefined") setLang(MED);
+  }
+  try { applySite(JSON.parse(localStorage.getItem("dos-site") || "null")); } catch (e) {}
+  fetch("site.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; try { localStorage.setItem("dos-site", JSON.stringify(j)); } catch (e) {} applySite(j); }).catch(function () {});
 })();
 </script>
 <script id="ask-js">
@@ -1893,5 +1915,26 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   fetch("doubts.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (j) { doubts = j || []; renderList(true); related(); }).catch(function () { renderList(true); });
 })();
 </script>
+<style>
+header .subnav { flex-wrap: wrap; overflow: visible; }
+.menubtn { display: none; }
+@media (max-width: 700px) {
+  header .subnav .menubtn { display: block; flex: 1; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 600 .95rem var(--font-body); cursor: pointer; }
+  header .subnav a { display: none; }
+  header .subnav.menu-open a { display: block; flex: 1 1 calc(50% - 6px); text-align: center; padding: 10px 6px; }
+}
+</style>
+<script>
+(function () {
+  var nav = document.querySelector("header .subnav"); if (!nav) return;
+  var here = nav.querySelector('a[aria-current="page"]'), b = document.createElement("button");
+  b.type = "button"; b.className = "menubtn"; b.setAttribute("aria-expanded", "false");
+  function label(open) { b.textContent = open ? "\u2715 Close" : "\u2630 " + (here ? here.textContent.trim() : "Menu") + " \u25BE"; }
+  label(false);
+  b.addEventListener("click", function () { var open = nav.classList.toggle("menu-open"); b.setAttribute("aria-expanded", open); here = nav.querySelector('a[aria-current="page"]'); label(open); });
+  nav.appendChild(b); nav.insertBefore(b, nav.querySelector("a"));
+})();
+</script>
+<a href="https://wa.me/94788538904?text=Depth%20of%20Science%20feedback%3A%20" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#0b7a85;color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;text-decoration:none">💬 Feedback</a>
 </body>
 </html>
