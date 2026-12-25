@@ -447,6 +447,24 @@ html[data-med="si"] { background: color-mix(in srgb, #059669 7%, var(--bg)); }
 .medflash { position: fixed; inset: 0; z-index: 150; pointer-events: none; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--mc) 55%, transparent), transparent 65%); animation: medfl .8s ease-out forwards; }
 @keyframes medfl { from { opacity: 1; } to { opacity: 0; } }
 </style>
+<style id="qd-css">
+.qcard { --cc: var(--accent); background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--cc); border-radius: 20px; padding: 16px 16px 18px; margin-top: 14px; }
+.qtop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qtop .tag { font-family: var(--font-mono); font-size: .78rem; font-weight: 700; color: #fff; background: var(--cc); border-radius: 999px; padding: 3px 11px; }
+.qtop .when { color: var(--muted); font-family: var(--font-mono); font-size: .8rem; }
+.qtop .nav { margin-left: auto; display: flex; gap: 6px; }
+.qq { font-size: 1.18rem; font-weight: 600; line-height: 1.5; margin: 4px 0 8px; white-space: pre-line; }
+.qo { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 14px; margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; transition: transform .12s, border-color .2s; }
+.qo:active { transform: scale(.985); }
+.qo b { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--cc) 18%, transparent); color: var(--cc); font-size: .85rem; }
+.qo.right { border-color: #16a34a; background: color-mix(in srgb, #16a34a 16%, var(--panel)); } .qo.right b { background: #16a34a; color: #fff; }
+.qo.wrong { border-color: #e11d48; background: color-mix(in srgb, #e11d48 12%, var(--panel)); } .qo.wrong b { background: #e11d48; color: #fff; }
+.qe { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, #2563eb 10%, var(--panel)); border: 1px solid color-mix(in srgb, #2563eb 35%, var(--line)); line-height: 1.6; }
+.qe b { display: block; font-size: .78rem; letter-spacing: .05em; color: #2563eb; margin-bottom: 3px; }
+.qbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.qb { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 9px 14px; font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer; }
+.qb.g { background: #16a34a; border-color: #16a34a; color: #fff; } .qb:disabled { opacity: .45; }
+</style>
 </head>
 <body data-page="home">
 
@@ -479,7 +497,7 @@ html[data-med="si"] { background: color-mix(in srgb, #059669 7%, var(--bg)); }
       <a class="btn small" data-join href="https://whatsapp.com/channel/0029VamYa7D6xCSPUPuZzS1J" target="_blank" rel="noopener" data-i="joinShort">Join channel</a>
     </div>
   </div>
-<nav class="wrap subnav" aria-label="Subjects"><button type="button" class="sbtn" id="sopen" aria-label="Search resources">🔍</button><a href="index.html" data-p="home" data-i="home">Home</a><a href="biology.html" data-p="bio" data-i="s1">Biology</a><a href="chemistry.html" data-p="chem" data-i="s2">Chemistry</a><a href="physics.html" data-p="phy" data-i="s3">Physics</a><a href="maths.html" data-p="maths" data-i="s4">Combined Maths</a><a href="ict.html" data-p="ict" data-i="s5">ICT</a><a href="general.html" data-p="gen" data-i="gen">General</a><a href="ads.html" data-p="ads">📢 Ads</a><a href="ask.html" data-p="ask">❓ Ask</a></nav>
+<nav class="wrap subnav" aria-label="Subjects"><button type="button" class="sbtn" id="sopen" aria-label="Search resources">🔍</button><a href="index.html" data-p="home" data-i="home">Home</a><a href="biology.html" data-p="bio" data-i="s1">Biology</a><a href="chemistry.html" data-p="chem" data-i="s2">Chemistry</a><a href="physics.html" data-p="phy" data-i="s3">Physics</a><a href="maths.html" data-p="maths" data-i="s4">Combined Maths</a><a href="ict.html" data-p="ict" data-i="s5">ICT</a><a href="general.html" data-p="gen" data-i="gen">General</a><a href="ads.html" data-p="ads">📢 Ads</a><a href="ask.html" data-p="ask">❓ Ask</a><a href="daily.html" data-p="daily">📅 Daily</a></nav>
 </header>
 <main id="top">
   <div class="wrap"><div class="upbar" id="upbar" role="button" tabindex="0" hidden><span class="pill">NEW</span><span class="txt" id="uptxt"></span><span class="go">View →</span><button type="button" class="x" id="upx" aria-label="Dismiss">✕</button></div></div>
@@ -527,7 +545,14 @@ html[data-med="si"] { background: color-mix(in srgb, #059669 7%, var(--bg)); }
       <button type="button" class="btn ghost" id="unmore" hidden>Show older updates</button>
     </div>
   </section>
-  <section class="block" id="subjects">
+  <section class="block" id="qotd" hidden><div class="wrap">
+      <p class="depth-tag">Daily</p>
+      <h2>🧠 Question of the Day</h2>
+      <p class="intro">A new A/L practice question every day. Tap an answer, read the explanation, and share it with your friends.</p>
+      <div class="qcard" id="qcard"></div>
+    </div></section>
+    
+<section class="block" id="subjects">
     <div class="wrap">
       <p class="depth-tag" data-i="subTag">Subjects</p>
       <h2 data-i="subH">Choose your subject.</h2>
@@ -541,6 +566,7 @@ html[data-med="si"] { background: color-mix(in srgb, #059669 7%, var(--bg)); }
 <a class="subject" href="general.html"><span class="code">GEN</span><h3 data-i="gen">General</h3><span class="count"><b data-count="gen"></b> <span data-i="resWord">resources</span> →</span></a>
 <a class="subject" href="ads.html"><span class="code">ADS</span><h3>Notice board</h3><span class="count">Post &amp; find ads →</span></a>
 <a class="subject" href="ask.html"><span class="code">ASK</span><h3>Ask a doubt</h3><span class="count">Get answers &amp; resources →</span></a>
+<a class="subject" href="daily.html"><span class="code">DAILY</span><h3>Question of the Day</h3><span class="count">New every day →</span></a>
       </div>
     </div>
   </section>
@@ -1832,9 +1858,11 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !so.hidden) closeS(); });
   var sp = document.getElementById("splash");
   if (sp) { try { if (sessionStorage.getItem("dos-splash")) sp.remove(); else sessionStorage.setItem("dos-splash", "1"); } catch (e) {} }
-  fetch("resources.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
-    if (!list || !list.length || typeof RES === "undefined") return;
-    var changed = false;
+  var RAW = /[?&]raw=1/.test(location.search);
+  function jf(u) { return fetch(u + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  Promise.all([jf("resources.json"), RAW ? null : jf("overrides.json"), RAW ? null : jf("texts.json")]).then(function (r) {
+    if (typeof RES === "undefined") return;
+    var list = r[0] || [], ov = r[1], tx = r[2], changed = false;
     list.slice().reverse().forEach(function (x) {
       var s = RES.filter(function (q) { return q.id === x.s; })[0];
       if (!s) { s = { id: x.s, nameKey: SK[x.s], name: L(SN[x.s]), code: SC[x.s], groups: [] }; RES.push(s); }
@@ -1843,8 +1871,20 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
       if (!g) { g = { t: L(x.g), items: [] }; s.groups.unshift(g); }
       g.items.unshift({ n: L(x.n), m: x.m, k: x.k === "d" ? "folder" : "file", u: x.u }); changed = true;
     });
+    if (ov) {
+      var hide = {}; (ov.hide || []).forEach(function (u) { hide[u] = 1; });
+      RES.forEach(function (s) {
+        s.groups.forEach(function (g) { g.items = g.items.filter(function (it) {
+          if (hide[it.u]) { changed = true; return false; }
+          if (ov.rename && ov.rename[it.u]) { it.n = L(ov.rename[it.u]); changed = true; }
+          if (ov.med && ov.med[it.u] !== undefined) { it.m = ov.med[it.u]; changed = true; }
+          return true; }); });
+        s.groups = s.groups.filter(function (g) { return g.items.length; });
+      });
+    }
+    if (tx && typeof I18N !== "undefined") { Object.keys(tx).forEach(function (k) { I18N.en[k] = tx[k]; }); setLang(MED); }
     if (changed) { renderLibrary(); refreshCounts(); if (window.reveal) reveal(); }
-  }).catch(function () {});
+  });
   function applyMed(anim) {
     document.documentElement.setAttribute("data-med", typeof MED === "undefined" ? "all" : MED);
     medUI(anim);
@@ -1877,6 +1917,14 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
     hit("views"); hit("p-" + pg); hit("d-" + ymd);
     if (!localStorage.getItem("dos-uv")) { localStorage.setItem("dos-uv", "1"); hit("uv"); }
   })();
+  function applySite(j) {
+    if (!j) return;
+    if (j.texts && typeof I18N !== "undefined") Object.keys(j.texts).forEach(function (k) { if (typeof j.texts[k] === "string") I18N.en[k] = j.texts[k]; });
+    if (/^https:\/\//.test(j.channel || "")) Array.prototype.forEach.call(document.querySelectorAll("[data-join]"), function (a) { a.href = j.channel; });
+    if (typeof setLang === "function" && typeof MED !== "undefined") setLang(MED);
+  }
+  try { applySite(JSON.parse(localStorage.getItem("dos-site") || "null")); } catch (e) {}
+  fetch("site.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (!j) return; try { localStorage.setItem("dos-site", JSON.stringify(j)); } catch (e) {} applySite(j); }).catch(function () {});
 })();
 </script>
 <script id="cd-js">
@@ -1965,6 +2013,54 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   var lb = document.getElementById("ulb"); lb.addEventListener("click", function () { lb.hidden = true; });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") lb.hidden = true; });
   fetch("updates.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(draw).catch(function () { draw(seed); });
+})();
+</script>
+<script id="qd-js">
+(function () {
+  var SUB = { bio: ["Biology", "#16a34a"], chem: ["Chemistry", "#ea580c"], phy: ["Physics", "#2563eb"], maths: ["Combined Maths", "#db2777"], ict: ["ICT", "#0d9488"], gen: ["General", "#64748b"] };
+  var BANK = [{"s": "bio", "q": "Where does the Krebs (citric acid) cycle take place in a eukaryotic cell?", "o": ["Cristae of mitochondria", "Mitochondrial matrix", "Cytosol", "Stroma of chloroplast", "Thylakoid lumen"], "a": 1, "e": "The enzymes of the Krebs cycle are in the mitochondrial matrix. Glycolysis happens in the cytosol and the electron transport chain is on the cristae (inner membrane).", "m": "EN"}, {"s": "chem", "q": "What is the shape of the NH3 molecule according to VSEPR theory?", "o": ["Trigonal planar", "Trigonal pyramidal", "Tetrahedral", "T-shaped", "Bent"], "a": 1, "e": "NH3 has 3 bond pairs and 1 lone pair, so 4 electron domains (tetrahedral arrangement). The molecule is trigonal pyramidal, with an H-N-H angle of about 107 degrees.", "m": "EN"}, {"s": "phy", "q": "What is the SI unit of impulse?", "o": ["N m", "N s", "J", "W", "N s^-1"], "a": 1, "e": "Impulse = force x time = change in momentum, so the unit is N s (equivalent to kg m s^-1).", "m": "EN"}, {"s": "maths", "q": "Find d/dx of x^2 e^x.", "o": ["2x e^x", "x^2 e^x", "e^x (x^2 + 2x)", "e^x (2x - x^2)", "2x"], "a": 2, "e": "Product rule: d/dx(x^2 e^x) = 2x e^x + x^2 e^x = e^x (x^2 + 2x).", "m": "EN"}, {"s": "ict", "q": "What is the binary number 1011 in decimal?", "o": ["9", "10", "11", "12", "13"], "a": 2, "e": "1011 = 1x8 + 0x4 + 1x2 + 1x1 = 11.", "m": "EN"}, {"s": "bio", "q": "Which enzyme fixes carbon dioxide in the Calvin cycle?", "o": ["PEP carboxylase", "RuBisCO", "ATP synthase", "Hexokinase", "Catalase"], "a": 1, "e": "RuBisCO adds CO2 to RuBP, giving two molecules of 3-phosphoglycerate (3-PGA). PEP carboxylase does the first fixation step in C4 and CAM plants.", "m": "EN"}, {"s": "chem", "q": "What is the pH of a 0.01 mol dm-3 HCl solution at 25 degrees C?", "o": ["1", "2", "3", "12", "13"], "a": 1, "e": "HCl is a strong acid, so [H+] = 0.01 = 10^-2 mol dm-3. pH = -log(10^-2) = 2.", "m": "EN"}, {"s": "phy", "q": "A body moves in a circle at constant speed. In which direction is its acceleration?", "o": ["Along the velocity", "Opposite to the velocity", "Towards the centre", "Away from the centre", "It is zero"], "a": 2, "e": "The speed is constant but the direction keeps changing, so there is a centripetal acceleration v^2/r directed towards the centre.", "m": "EN"}, {"s": "maths", "q": "Evaluate the integral of 2x dx from 0 to 3.", "o": ["3", "6", "9", "12", "18"], "a": 2, "e": "The integral of 2x is x^2. So [x^2] from 0 to 3 = 9 - 0 = 9.", "m": "EN"}, {"s": "ict", "q": "In a relational database, a primary key must be:", "o": ["Allowed to repeat", "Unique and not null", "Always a number", "A foreign key of another table", "Always the first column"], "a": 1, "e": "A primary key uniquely identifies each record, so its values must be unique and can never be null.", "m": "EN"}, {"s": "bio", "q": "Which enzyme joins the Okazaki fragments on the lagging strand during DNA replication?", "o": ["DNA polymerase III", "Helicase", "Primase", "DNA ligase", "Topoisomerase"], "a": 3, "e": "DNA ligase seals the nicks between Okazaki fragments after the RNA primers are replaced with DNA.", "m": "EN"}, {"s": "chem", "q": "What is the oxidation number of manganese in KMnO4?", "o": ["+2", "+4", "+6", "+7", "+5"], "a": 3, "e": "K is +1 and four O atoms are -8 in total. So Mn = +8 - 1 = +7.", "m": "EN"}, {"s": "phy", "q": "What is the energy stored in a 100 microfarad capacitor charged to 10 V?", "o": ["0.5 mJ", "1 mJ", "5 mJ", "10 mJ", "50 mJ"], "a": 2, "e": "E = 1/2 C V^2 = 0.5 x 100 x 10^-6 x 10^2 = 5 x 10^-3 J = 5 mJ.", "m": "EN"}, {"s": "maths", "q": "What is the sum of the roots of 2x^2 - 7x + 3 = 0?", "o": ["-7/2", "7/2", "3/2", "-3/2", "7"], "a": 1, "e": "For ax^2 + bx + c = 0, the sum of roots = -b/a = 7/2.", "m": "EN"}, {"s": "ict", "q": "In which network topology is every node connected to a central device such as a switch?", "o": ["Bus", "Star", "Ring", "Mesh", "Tree"], "a": 1, "e": "In a star topology all nodes connect to a central hub or switch. One broken cable affects only one node, but if the central device fails the whole network stops.", "m": "EN"}, {"s": "bio", "q": "Which blood vessel carries oxygenated blood from the lungs to the heart?", "o": ["Pulmonary artery", "Pulmonary vein", "Vena cava", "Aorta", "Hepatic portal vein"], "a": 1, "e": "The pulmonary vein is the only vein that carries oxygenated blood. It enters the left atrium.", "m": "EN"}, {"s": "chem", "q": "Which Period 3 element has the highest first ionisation energy?", "o": ["Na", "Al", "Si", "P", "Cl"], "a": 4, "e": "First ionisation energy generally increases across a period. Among these five, Cl is highest (about 1251 kJ mol-1).", "m": "EN"}, {"s": "phy", "q": "Two 6 ohm resistors in parallel are connected in series with a 3 ohm resistor. What is the total resistance?", "o": ["3 ohm", "6 ohm", "9 ohm", "12 ohm", "15 ohm"], "a": 1, "e": "Two 6 ohm resistors in parallel give 3 ohm. Adding the 3 ohm in series gives 6 ohm.", "m": "EN"}, {"s": "maths", "q": "A particle starts from rest with a uniform acceleration of 2 m s^-2. How far does it travel in 5 s?", "o": ["10 m", "20 m", "25 m", "50 m", "100 m"], "a": 2, "e": "s = ut + 1/2 a t^2 = 0 + 0.5 x 2 x 25 = 25 m.", "m": "EN"}, {"s": "bio", "q": "Which hormone surge directly triggers ovulation?", "o": ["FSH", "LH", "Progesterone", "Prolactin", "Oxytocin"], "a": 1, "e": "High oestrogen causes a positive feedback that produces a mid-cycle LH surge. LH makes the mature follicle release the egg about 24-36 hours later.", "m": "EN"}, {"s": "chem", "q": "N2(g) + 3H2(g) <=> 2NH3(g) is exothermic. What happens when the temperature is increased?", "o": ["Equilibrium shifts right and Kc increases", "Equilibrium shifts left and Kc decreases", "Equilibrium shifts right and Kc is unchanged", "No change in position", "Equilibrium shifts left and Kc increases"], "a": 1, "e": "A rise in temperature favours the endothermic (reverse) reaction, so the yield of NH3 falls and Kc decreases. Industry compromises at about 450 degrees C with an iron catalyst.", "m": "EN"}, {"s": "phy", "q": "On which of the following does the speed of sound in air mainly depend?", "o": ["Pressure at constant temperature", "Temperature", "Frequency", "Amplitude", "Wavelength"], "a": 1, "e": "v = sqrt(gamma R T / M), so v is proportional to the square root of the absolute temperature. It does not depend on frequency or amplitude.", "m": "EN"}, {"s": "maths", "q": "For a projectile launched from level ground (no air resistance), at which angle of projection is the range greatest?", "o": ["30 degrees", "45 degrees", "60 degrees", "90 degrees", "0 degrees"], "a": 1, "e": "R = u^2 sin(2 theta) / g, which is maximum when sin(2 theta) = 1, so theta = 45 degrees.", "m": "EN"}, {"s": "bio", "q": "Which of the following is NOT a function of the liver?", "o": ["Deamination of amino acids", "Bile production", "Insulin production", "Glycogen storage", "Detoxification"], "a": 2, "e": "Insulin is made by the beta cells of the islets of Langerhans in the pancreas, not by the liver.", "m": "EN"}, {"s": "chem", "q": "Which reagent can be used to distinguish ethene from ethane?", "o": ["Dilute HCl", "Bromine water", "Aqueous NaOH", "Limewater", "Litmus paper"], "a": 1, "e": "Ethene decolourises orange bromine water by addition across the C=C bond. Ethane does not react at room temperature.", "m": "EN"}, {"s": "phy", "q": "The gravitational field strength at the Earth's surface is g. What is its value at a height equal to the Earth's radius above the surface?", "o": ["g/2", "g/4", "g/8", "g/9", "g"], "a": 1, "e": "The distance from the centre becomes 2R. Since g is proportional to 1/r^2, the value becomes g/4.", "m": "EN"}, {"s": "bio", "q": "A heterozygous tall pea plant (Tt) is crossed with another Tt plant. What is the expected tall : dwarf ratio?", "o": ["1 : 1", "3 : 1", "1 : 2 : 1", "9 : 3 : 3 : 1", "2 : 1"], "a": 1, "e": "Tt x Tt gives TT, Tt, Tt, tt. Three show the dominant (tall) phenotype and one shows dwarf, so 3 : 1.", "m": "EN"}, {"s": "chem", "q": "How many moles are there in 11 g of CO2? (C = 12, O = 16)", "o": ["0.10", "0.25", "0.50", "1.0", "4.0"], "a": 1, "e": "Mr of CO2 = 44. Moles = 11 / 44 = 0.25 mol.", "m": "EN"}, {"s": "phy", "q": "In the photoelectric effect, increasing the intensity of light of a fixed frequency (above the threshold) increases which quantity?", "o": ["Maximum kinetic energy of photoelectrons", "Stopping potential", "Number of photoelectrons emitted per second", "Threshold frequency", "Work function"], "a": 2, "e": "Intensity means more photons per second, so more electrons are emitted per second (a larger photocurrent). The maximum kinetic energy depends only on the frequency.", "m": "EN"}, {"s": "bio", "q": "During which stage of mitosis do the sister chromatids separate?", "o": ["Prophase", "Metaphase", "Anaphase", "Telophase", "Interphase"], "a": 2, "e": "In anaphase the centromeres split and spindle fibres pull the sister chromatids to opposite poles.", "m": "EN"}, {"s": "chem", "q": "Which compound shows hydrogen bonding between its molecules?", "o": ["CH4", "HCl", "CH3OCH3", "C2H5OH", "CH3Cl"], "a": 3, "e": "Hydrogen bonding needs H attached to a very electronegative atom (N, O, F). Ethanol has an O-H group. Dimethyl ether has no H on oxygen.", "m": "EN"}, {"s": "phy", "q": "A block of density 600 kg m^-3 floats in water (density 1000 kg m^-3). What fraction of its volume is submerged?", "o": ["0.4", "0.5", "0.6", "0.8", "1.0"], "a": 2, "e": "Floating: weight = upthrust, so rho_block x V = rho_water x V_submerged. The fraction = 600 / 1000 = 0.6.", "m": "EN"}, {"s": "bio", "q": "Which tissue transports organic food (sucrose) in plants?", "o": ["Xylem", "Phloem", "Cambium", "Sclerenchyma", "Epidermis"], "a": 1, "e": "Phloem sieve tube elements, with companion cells, carry sucrose by pressure flow (mass flow) from source to sink.", "m": "EN"}, {"s": "chem", "q": "The rate equation of a reaction is rate = k[A]^2[B]. What is the overall order, and what happens to the rate if [A] is doubled?", "o": ["Order 2, rate doubles", "Order 3, rate becomes 4 times", "Order 3, rate doubles", "Order 2, rate becomes 4 times", "Order 1, rate becomes 4 times"], "a": 1, "e": "Overall order = 2 + 1 = 3. The rate depends on [A] squared, so doubling [A] makes the rate 2^2 = 4 times.", "m": "EN"}, {"s": "phy", "q": "Two coherent sources produce waves that meet with a path difference of half a wavelength. What is observed?", "o": ["Constructive interference", "Destructive interference", "No interference", "Beats", "Polarisation"], "a": 1, "e": "A path difference of (n + 1/2) wavelengths means the waves are in antiphase, so they cancel (destructive interference).", "m": "EN"}, {"s": "bio", "q": "Which nitrogen-fixing bacterium lives in the root nodules of legumes?", "o": ["Nitrosomonas", "Nitrobacter", "Rhizobium", "Pseudomonas", "Thiobacillus"], "a": 2, "e": "Rhizobium forms a symbiosis with legumes and reduces atmospheric N2 to ammonia using nitrogenase.", "m": "EN"}, {"s": "chem", "q": "What is produced at the anode during the electrolysis of concentrated aqueous NaCl with inert electrodes?", "o": ["Oxygen", "Chlorine", "Hydrogen", "Sodium", "Hydrogen chloride"], "a": 1, "e": "At high Cl- concentration, chloride ions are discharged in preference to hydroxide ions (overpotential effect), giving Cl2 at the anode.", "m": "EN"}, {"s": "phy", "q": "A straight conductor of length 0.5 m carries 2 A at right angles to a magnetic field of 0.4 T. What is the force on it?", "o": ["0.1 N", "0.2 N", "0.4 N", "0.8 N", "1.6 N"], "a": 2, "e": "F = B I L = 0.4 x 2 x 0.5 = 0.4 N.", "m": "EN"}, {"s": "bio", "q": "In the lac operon, what happens when lactose is present?", "o": ["The repressor binds the operator more tightly", "Allolactose binds the repressor, which leaves the operator", "RNA polymerase cannot bind to the promoter", "Lactose binds directly to the promoter", "The operator is deleted"], "a": 1, "e": "Allolactose (an isomer of lactose) binds the repressor and changes its shape. The repressor leaves the operator, so the structural genes are transcribed.", "m": "EN"}, {"s": "chem", "q": "Which of the following is a Lewis acid?", "o": ["NH3", "H2O", "BF3", "OH-", "Cl-"], "a": 2, "e": "BF3 has only 6 electrons around boron, so it can accept a lone pair. NH3, H2O, OH- and Cl- are Lewis bases (lone pair donors).", "m": "EN"}, {"s": "phy", "q": "A radioactive sample has a half-life of 4 days. What fraction remains after 12 days?", "o": ["1/2", "1/4", "1/6", "1/8", "1/16"], "a": 3, "e": "12 days = 3 half-lives, so the fraction remaining = (1/2)^3 = 1/8.", "m": "EN"}, {"s": "chem", "q": "Ethanol is heated under reflux with excess acidified K2Cr2O7. What is the main organic product?", "o": ["Ethanal", "Ethanoic acid", "Ethene", "Ethyl ethanoate", "Ethane"], "a": 1, "e": "A primary alcohol is oxidised to an aldehyde, and with excess oxidant under reflux the aldehyde is further oxidised to the carboxylic acid. The mixture turns from orange to green.", "m": "EN"}];
+  var extra = [], off = 0, card = document.getElementById("qcard"), sec = document.getElementById("qotd"); if (!card) return;
+  function e(tag, cls, t) { var x = document.createElement(tag); if (cls) x.className = cls; if (t !== undefined) x.textContent = t; return x; }
+  function ymd(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function dnum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  function pick(back) {
+    var d = new Date(); d.setDate(d.getDate() - back); var key = ymd(d), every = BANK.concat(extra), mine = every.filter(function (q) { return q.s === cur; }), all = mine.length ? mine : every, dated = all.filter(function (q) { return q.date === key; });
+    if (dated.length) return { q: dated[0], d: d };
+    var pool = all.filter(function (q) { return !q.date; }), md = typeof MED === "undefined" ? "all" : MED;
+    var f = pool.filter(function (q) { return md === "all" || !q.m || q.m.toLowerCase() === md; }); if (f.length) pool = f;
+    var n = pool.length; return { q: pool[((dnum(d) % n) + n) % n], d: d };
+  }
+  var cur = "phy";
+  function letter(i) { return String.fromCharCode(65 + i); }
+  function text(q, withAns) {
+    var L = ["\uD83E\uDDE0 Question of the Day \u00b7 " + (SUB[q.s] || SUB.gen)[0] + " (A/L)", "", q.q, ""];
+    q.o.forEach(function (o, i) { L.push(letter(i) + ") " + o); });
+    if (withAns) L.push("", "\u2705 Answer: " + letter(q.a) + ") " + q.o[q.a], "\uD83D\uDCA1 " + q.e); else L.push("", "Can you answer? Check here \uD83D\uDC47");
+    L.push("", "\u2014 Depth of Science", location.origin + location.pathname.replace(/[^\/]*$/, "")); return L.join("\n");
+  }
+  function share(t) { if (navigator.share) navigator.share({ text: t }).catch(function () {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank"); }
+  function copy(t, btn) {
+    function ok() { var o = btn.textContent; btn.textContent = "\u2705 Copied"; setTimeout(function () { btn.textContent = o; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, ok); else { var a = e("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (x) {} a.remove(); ok(); }
+  }
+  function render() {
+    var p = pick(off), q = p.q, s = SUB[q.s] || SUB.gen; card.textContent = ""; card.style.setProperty("--cc", s[1]);
+    var top = e("div", "qtop"); top.appendChild(e("span", "tag", s[0])); top.appendChild(e("span", "when", off === 0 ? "Today" : off === 1 ? "Yesterday" : p.d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })));
+    var nav = e("div", "nav"), older = e("button", "qb", "\u25C0 Earlier"), newer = e("button", "qb", "Today \u25B6"); older.type = newer.type = "button";
+    older.disabled = off >= 30; older.addEventListener("click", function () { off++; render(); }); newer.addEventListener("click", function () { off = 0; render(); }); nav.appendChild(older); if (off > 0) nav.appendChild(newer); top.appendChild(nav); card.appendChild(top);
+    var tabs = e("div", "qbtns"); ["phy", "chem", "maths", "bio", "ict"].forEach(function (k) { var b = e("button", k === cur ? "qb g" : "qb", SUB[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === cur); b.addEventListener("click", function () { cur = k; render(); }); tabs.appendChild(b); }); card.appendChild(tabs);
+    card.appendChild(e("div", "qq", q.q)); var done = false, ex = e("div");
+    function reveal(pi) { if (done) return; done = true; Array.prototype.forEach.call(card.querySelectorAll(".qo"), function (b, i) { if (i === q.a) b.classList.add("right"); else if (i === pi) b.classList.add("wrong"); }); var box = e("div", "qe"); box.appendChild(e("b", "", pi === q.a ? "\u2705 CORRECT" : pi == null ? "ANSWER: " + letter(q.a) : "\u274C NOT QUITE. ANSWER: " + letter(q.a))); box.appendChild(document.createTextNode(q.e)); ex.appendChild(box); }
+    q.o.forEach(function (o, i) { var b = e("button", "qo"); b.type = "button"; b.appendChild(e("b", "", letter(i))); b.appendChild(e("span", "", o)); b.addEventListener("click", function () { reveal(i); }); card.appendChild(b); });
+    card.appendChild(ex);
+    var bt = e("div", "qbtns"), sh = e("button", "qb g", "\uD83D\uDCE4 Share question"), sa = e("button", "qb", "\uD83D\uDCE4 Share with answer"), cp = e("button", "qb", "\uD83D\uDCCB Copy"), sw = e("button", "qb", "\uD83D\uDC41 Show answer");
+    [sh, sa, cp, sw].forEach(function (b) { b.type = "button"; bt.appendChild(b); });
+    sh.addEventListener("click", function () { share(text(q, false)); }); sa.addEventListener("click", function () { share(text(q, true)); }); cp.addEventListener("click", function () { copy(text(q, true), cp); }); sw.addEventListener("click", function () { reveal(null); });
+    card.appendChild(bt); sec.hidden = false;
+  }
+  ["all", "en", "ta", "si"].forEach(function (c) { var b = document.getElementById("med-" + c); if (b) b.addEventListener("click", function () { setTimeout(render, 0); }); });
+  render();
+  fetch("qotd.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : []; }).then(function (j) { if (j && j.length) { extra = j.filter(function (x) { return !x.t || x.t === "mcq"; }).map(function (x) { if (x.c) { x.a = x.c - 1; x.date = x.on; if (x.s === "oth") x.s = "gen"; } return x; }).filter(function (x) { return x.o; }); render(); } }).catch(function () {});
 })();
 </script>
 </body>

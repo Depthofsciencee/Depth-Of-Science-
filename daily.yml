@@ -1,0 +1,27 @@
+name: Daily question
+on:
+  schedule:
+    - cron: "30 18 * * *"   # 12:00 am Sri Lanka
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python bot/generate.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: ${{ vars.MODEL }}
+      - name: Save
+        if: always()
+        run: |
+          [ -f qotd.json ] || exit 0
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add qotd.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily questions"
+          git pull --rebase
+          git push
