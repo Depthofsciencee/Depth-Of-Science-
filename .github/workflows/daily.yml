@@ -2,6 +2,7 @@ name: Daily question
 on:
   schedule:
     - cron: "30 18 * * *"   # 12:00 am Sri Lanka
+    - cron: "30 8 * * *"
   workflow_dispatch:
 permissions:
   contents: write
