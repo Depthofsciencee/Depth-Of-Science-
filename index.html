@@ -2045,7 +2045,7 @@ Theory notes|EN|d|1bM9gnKj4ElzBgqWpaQtMjShvBO55h2mm`);
   }
   function render() {
     var p = pick(off), q = p.q, s = SUB[q.s] || SUB.gen; card.textContent = ""; card.style.setProperty("--cc", s[1]);
-    var top = e("div", "qtop"); top.appendChild(e("span", "tag", s[0])); top.appendChild(e("span", "when", off === 0 ? "Today" : off === 1 ? "Yesterday" : p.d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })));
+    var top = e("div", "qtop"); top.appendChild(e("span", "tag", s[0])); top.appendChild(e("span", "when", p.d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + (off === 0 ? " · Today" : "")));
     var nav = e("div", "nav"), older = e("button", "qb", "\u25C0 Earlier"), newer = e("button", "qb", "Today \u25B6"); older.type = newer.type = "button";
     older.disabled = off >= 30; older.addEventListener("click", function () { off++; render(); }); newer.addEventListener("click", function () { off = 0; render(); }); nav.appendChild(older); if (off > 0) nav.appendChild(newer); top.appendChild(nav); card.appendChild(top);
     var tabs = e("div", "qbtns"); ["phy", "chem", "maths", "bio", "ict"].forEach(function (k) { var b = e("button", k === cur ? "qb g" : "qb", SUB[k][0]); b.type = "button"; b.setAttribute("aria-pressed", k === cur); b.addEventListener("click", function () { cur = k; render(); }); tabs.appendChild(b); }); card.appendChild(tabs);

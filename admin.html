@@ -41,7 +41,7 @@ a{color:var(--ac)}
 </div>
 
 <div id="app" class="hide">
-<div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="dbt">❓ Doubts</button><button type="button" data-t="dq">❓ Doubts</button><button type="button" data-t="site">✏️ Site</button><button type="button" data-t="mg">🧰 Manage</button><button type="button" data-t="stat">📊 Stats</button></div>
+<p><a href="edit.html">✏️ Website எழுத்துகளைத் திருத்த</a></p><div class="tabs" id="tabs"><button type="button" data-t="ads">📢 Ads</button><button type="button" data-t="upd">📰 Updates</button><button type="button" data-t="res">📚 Resources</button><button type="button" data-t="dbt">❓ Doubts</button><button type="button" data-t="dq">❓ Doubts</button><button type="button" data-t="site">✏️ Site</button><button type="button" data-t="mg">🧰 Manage</button><button type="button" data-t="qd">🧠 Daily</button><button type="button" data-t="daily">🧠 Daily</button><button type="button" data-t="stat">📊 Stats</button></div>
 
 <section class="tab" data-tab="ads">
   <div class="card"><h2>➕ New ad</h2>
@@ -150,6 +150,32 @@ a{color:var(--ac)}
     <div id="mgl" style="margin-top:10px">Opens when you tap this tab…</div><div class="msg" id="mgm"></div></div>
   <div class="card"><h2>🙈 Hidden resources</h2><div id="mgh">None</div></div>
   <p><button id="mgsave">Save all changes</button> <span id="mgd" style="color:var(--mut)"></span></p><div class="msg" id="mgm2"></div>
+</section>
+<section class="tab" data-tab="qd">
+  <div class="card"><h2>🧠 Add a daily question</h2>
+    <div style="color:var(--mut);font-size:.9rem">Questions rotate automatically, one per day. Leave the date empty to add it to the rotation, or pick a date to show it on that exact day.</div>
+    <div class="row"><div><label>Subject</label><select id="qds"><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option><option value="oth">General</option></select></div>
+    <div><label>Type</label><select id="qdt"><option value="mcq">MCQ (5 options)</option><option value="sa">Short answer</option></select></div></div>
+    <label>Question</label><textarea id="qdq"></textarea>
+    <div id="qdmcq"><label>Options (one per line, in order 1 to 5)</label><textarea id="qdo" placeholder="Option 1&#10;Option 2&#10;Option 3&#10;Option 4&#10;Option 5"></textarea>
+    <label>Correct option number</label><input id="qdc" type="number" min="1" max="5" value="1"></div>
+    <div id="qdsa" class="hide"><label>Answer</label><textarea id="qda"></textarea></div>
+    <label>Explanation</label><textarea id="qde"></textarea>
+    <div class="row"><div><label>Show on date (optional)</label><input id="qdd" type="date"></div><div><label>Photo (optional)</label><input id="qdp" type="file" accept="image/*"></div></div>
+    <p style="margin:14px 0 0"><button id="qdpost">Add question</button></p><div class="msg" id="qdmsg"></div></div>
+  <div class="card"><h2>🗂️ Added questions</h2><div id="qdlist">Loading…</div><div class="msg" id="qddmsg"></div></div>
+</section>
+<section class="tab" data-tab="daily">
+  <div class="card"><h2>🧠 Question of the Day</h2>
+    <div style="color:var(--mut);font-size:.9rem">AI writes practice questions. <b>Read and fix every question before publishing</b>, AI can be wrong. It shows on the home page on its date, with a Share to WhatsApp button.</div>
+    <div class="row"><div><label>Subject</label><select id="qsub"><option value="rot">Rotate subjects</option><option value="bio">Biology</option><option value="chem">Chemistry</option><option value="phy">Physics</option><option value="maths">Combined Maths</option><option value="ict">ICT</option></select></div>
+    <div><label>Language</label><select id="qlang"><option>English</option><option>Tamil</option><option>Sinhala</option></select></div></div>
+    <label>Topic (optional, blank = random)</label><input id="qtop" placeholder="e.g. Newton's laws">
+    <p style="margin:14px 0 0"><button id="qg1">✨ Generate 1</button> <button class="g" id="qg7">✨ Generate next 7 days</button></p>
+    <div class="msg" id="qgm"></div><div id="qdr"></div>
+    <p class="hide" id="qpbar" style="margin:12px 0 0"><button id="qpub">Publish selected</button></p><div class="msg" id="qpm"></div>
+  </div>
+  <div class="card"><h2>🗓️ Published questions</h2><div id="qlist">Loading…</div><div class="msg" id="qdm"></div></div>
 </section>
 <section class="tab" data-tab="stat">
   <div class="card"><h2>📊 Visitors</h2><div id="vgrid" class="vgrid"></div><div id="vs" style="color:var(--mut)">Loading…</div><div id="vbars" class="vbars"></div><div id="vpages"></div>
@@ -346,7 +372,7 @@ a{color:var(--ac)}
     return (v[0] === null && v[1] === null) ? null : Math.max(v[0] || 0, v[1] || 0);
   }
   function ymd(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
-  var VP = [["Home", "home"], ["Biology", "biology"], ["Chemistry", "chemistry"], ["Physics", "physics"], ["Combined Maths", "maths"], ["ICT", "ict"], ["General", "general"], ["Ads", "ads"], ["Ask", "ask"]];
+  var VP = [["Home", "home"], ["Biology", "biology"], ["Chemistry", "chemistry"], ["Physics", "physics"], ["Combined Maths", "maths"], ["ICT", "ict"], ["General", "general"], ["Ads", "ads"], ["Ask", "ask"], ["Daily", "daily"]];
   async function showVisitors() {
     $("vs").textContent = "Loading…"; $("vbars").textContent = ""; $("vpages").textContent = ""; $("vgrid").textContent = "";
     var days = [], i, d; for (i = 13; i >= 0; i--) { d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
@@ -762,8 +788,36 @@ a{color:var(--ac)}
     } catch (e) { say("spm2", e.message, false); }
     btn.disabled = false;
   });
+
+  // ---------- daily questions ----------
+  var QDS = { bio: "Biology", chem: "Chemistry", phy: "Physics", maths: "Maths", ict: "ICT", oth: "General" };
+  $("qdt").addEventListener("change", function () { var m = $("qdt").value === "mcq"; $("qdmcq").classList.toggle("hide", !m); $("qdsa").classList.toggle("hide", m); });
+  async function showQd() {
+    try {
+      var d = await readJson("qotd.json", []), box = $("qdlist"); box.textContent = ""; if (!d.data.length) box.textContent = "No questions added yet. The built-in 15 questions are rotating.";
+      d.data.forEach(function (x) { box.appendChild(mkRow(x.img || "", x.q, (QDS[x.s] || "") + " \u00b7 " + (x.on ? "on " + x.on : "rotation"), [{ t: "Delete", c: "d", f: function () { delQd(x); } }])); });
+    } catch (e) { say("qddmsg", e.message, false); }
+  }
+  async function delQd(x) {
+    if (!confirm("Delete this question?\n\n" + x.q)) return; say("qddmsg", "Deleting\u2026", true);
+    try { var d = await readJson("qotd.json", []); await writeJson("qotd.json", d.data.filter(function (y) { return y.id !== x.id; }), d.sha, "Remove question"); if (x.img && /^qd-/.test(x.img)) { try { await delFile(x.img); } catch (e) {} } say("qddmsg", "Deleted.", true); showQd(); } catch (e) { say("qddmsg", e.message, false); }
+  }
+  $("qdpost").addEventListener("click", async function () {
+    var q = $("qdq").value.trim(), mcq = $("qdt").value === "mcq", o = $("qdo").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean), c = parseInt($("qdc").value, 10), an = $("qda").value.trim();
+    if (!q) return say("qdmsg", "Question is required.", false);
+    if (mcq && (o.length < 2 || !(c >= 1 && c <= o.length))) return say("qdmsg", "MCQ needs 2 to 5 options and a valid correct number.", false);
+    if (!mcq && !an) return say("qdmsg", "Answer is required.", false);
+    var btn = this; btn.disabled = true; say("qdmsg", "Saving\u2026", true);
+    try {
+      var stamp = Date.now(), names = await upImages($("qdp").files.length ? [$("qdp").files[0]] : [], "qd-", stamp), d = await readJson("qotd.json", []);
+      var x = { id: "qd-" + stamp, s: $("qds").value, t: mcq ? "mcq" : "sa", q: q, e: $("qde").value.trim() }; if (mcq) { x.o = o; x.c = c; } else x.a = an; if ($("qdd").value) x.on = $("qdd").value; if (names.length) x.img = names[0];
+      d.data.push(x); await writeJson("qotd.json", d.data, d.sha, "Add daily question");
+      say("qdmsg", "\u2705 Added! It will show on the Daily page in about a minute.", true); ["qdq", "qdo", "qda", "qde", "qdd"].forEach(function (k) { $(k).value = ""; }); $("qdp").value = ""; showQd();
+    } catch (e) { say("qdmsg", e.message, false); }
+    btn.disabled = false;
+  });
   // ---------- connect, install ----------
-  function show() { $("login").classList.add("hide"); $("app").classList.remove("hide"); showAds(); showUps(); showDoubts(); showRes(); showBatches(); showVisitors(); showDq(); }
+  function show() { $("login").classList.add("hide"); $("app").classList.remove("hide"); showAds(); showUps(); showDoubts(); showRes(); showBatches(); showVisitors(); showDq(); showQ(); showQd(); }
   $("save").addEventListener("click", async function () {
     cfg = { repo: $("repo").value.trim(), branch: $("branch").value.trim() || "main", token: $("token").value.trim() || (cfg && cfg.token) || "" };
     if (!cfg.token) return say("lmsg", "Paste your token first.", false);

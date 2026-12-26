@@ -1,0 +1,56 @@
+<!doctype html><html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Edit site · Depth of Science</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:14px}input,select,textarea,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;margin:4px 0 10px;border-radius:10px;border:1px solid #8886}button{font-weight:700;cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;border:1px solid #8886;border-radius:8px;padding:8px;font-size:.8rem}</style></head><body>
+<p><a href="admin.html">← Admin</a></p><h1>Website எழுத்துகளைத் திருத்த</h1>
+<label>பக்கம்</label><select id="page"><option value="*">எல்லாப் பக்கங்களும்</option></select>
+<label>இப்போது இருக்கும் எழுத்து (அப்படியே type / paste)</label><textarea id="old"></textarea>
+<label>புதிய எழுத்து</label><textarea id="neu"></textarea>
+<button id="find">1. தேடு</button><button id="save" disabled>2. மாற்றிச் சேமி</button><button id="undo" disabled>கடைசி மாற்றத்தைத் திரும்பப் பெறு</button>
+<p id="msg" role="status"></p><div id="hits"></div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, cfg, found = [], last = [];
+  try { cfg = JSON.parse(localStorage.getItem("dos-admin")); } catch (e) {}
+  var PAGES = "index biology chemistry physics maths ict general ads ask".split(" ");
+  PAGES.forEach(function (p) { $("page").add(new Option(p, p)); });
+  function say(t) { $("msg").textContent = t; }
+  if (!cfg) { say("முதலில் Admin பக்கத்தில் login பண்ணுங்கள்."); $("find").disabled = true; return; }
+  function api(f, opt) {
+    opt = opt || {}; opt.cache = "no-store"; opt.headers = { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json" };
+    return fetch("https://api.github.com/repos/" + cfg.repo + "/contents/" + f + (opt.method ? "" : "?ref=" + cfg.branch), opt).then(function (r) { if (!r.ok) throw new Error(f + ": " + r.status); return r.json(); });
+  }
+  function dec(b) { return new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), function (c) { return c.charCodeAt(0); })); }
+  function enc(t) { var b = new TextEncoder().encode(t), s = ""; for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(s); }
+  function put(f, text, sha) { return api(f, { method: "PUT", body: JSON.stringify({ message: "Edit " + f, content: enc(text), sha: sha, branch: cfg.branch }) }); }
+  function reset() { found = []; $("save").disabled = true; }
+  ["page", "old"].forEach(function (i) { $(i).addEventListener("input", reset); });
+  $("find").onclick = async function () {
+    reset(); $("hits").textContent = ""; var old = $("old").value; if (old.length < 3) return say("குறைந்தது 3 எழுத்துகள் வேண்டும்.");
+    say("தேடுகிறது…");
+    try {
+      var list = $("page").value === "*" ? PAGES : [$("page").value], total = 0;
+      for (var p of list) {
+        var j = await api(p + ".html"), t = dec(j.content), n = t.split(old).length - 1; if (!n) continue;
+        total += n; found.push({ f: p + ".html", t: t, sha: j.sha });
+        var i = t.indexOf(old), pre = document.createElement("pre"); pre.textContent = p + " (" + n + ")\n…" + t.slice(Math.max(0, i - 80), i + old.length + 80) + "…"; $("hits").appendChild(pre);
+      }
+      say(total ? total + " இடங்களில் கிடைத்தது. சரிபார்த்துச் சேமிக்கவும்." : "கிடைக்கவில்லை."); $("save").disabled = !total;
+    } catch (e) { say(e.message); }
+  };
+  $("save").onclick = async function () {
+    var old = $("old").value, neu = $("neu").value;
+    if (/["`\\<>]|\$\{/.test(neu)) return say("புதிய எழுத்தில் \" ` \\ < > போடாதீர்கள். Website உடையலாம்.");
+    if (/'/.test(neu) && !/'/.test(old)) return say("புதிய எழுத்தில் ' போடாதீர்கள்.");
+    this.disabled = true; last = []; say("சேமிக்கிறது…");
+    try {
+      for (var x of found) { var r = await put(x.f, x.t.split(old).join(neu), x.sha); last.push({ f: x.f, t: x.t, sha: r.content.sha }); }
+      say("✅ சேமித்தாச்சு. 1–2 நிமிடத்தில் website மாறும்.");
+    } catch (e) { say(e.message); }
+    $("undo").disabled = !last.length; found = [];
+  };
+  $("undo").onclick = async function () {
+    this.disabled = true;
+    try { for (var x of last) await put(x.f, x.t, x.sha); say("பழையபடி ஆக்கிவிட்டேன்."); } catch (e) { say(e.message); }
+    last = [];
+  };
+})();
+</script></body></html>
