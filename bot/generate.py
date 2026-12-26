@@ -4,7 +4,7 @@ KEY = os.environ["GEMINI_API_KEY"]
 MODEL = os.environ.get("MODEL") or "gemini-3.6-flash"
 SUBJECTS = {"bio": "Biology", "chem": "Chemistry", "phy": "Physics",
             "maths": "Combined Maths", "ict": "ICT"}
-DAYS_AHEAD = 8  # 5 subjects x 2 days, to stay within free limits
+DAYS_AHEAD = 2  # 5 subjects x 2 days, to stay within free limits
 OUT = pathlib.Path("qotd.json")
 
 
